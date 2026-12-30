@@ -108,3 +108,6 @@ dotnet test local_mcp\LocalFiles.Mcp.Tests -c Release
 ```
 
 `run_replay.py` plays back recorded chats and uses no AI.
+
+## License
+[MIT](LICENSE). Qt and the other libraries, AI tools and models Skippy uses have their own licenses.

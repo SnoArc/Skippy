@@ -108,3 +108,6 @@ dotnet test local_mcp\LocalFiles.Mcp.Tests -c Release
 ```
 
 `run_replay.py` は記録した会話を再生するもので、AI は使いません。
+
+## ライセンス
+[MIT](LICENSE) です。Qt などのライブラリ、AI ツール、モデルには、それぞれのライセンスが適用されます。
