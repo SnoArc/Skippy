@@ -1,0 +1,41 @@
+{
+ "unreadable_folders": 3,
+ "unreadable_files": 3,
+ "group_count": 11787,
+ "total_reclaimable_bytes": 27474789543,
+ "skipped_cloud_only": 0,
+ "skipped_private_hardlinks": 0,
+ "groups": [
+  {
+   "sha256": "x",
+   "size_bytes": 70395242,
+   "reclaimable_bytes": 1971066776,
+   "recommended_keep": "x",
+   "duplicates": [
+    "x",
+    "x",
+    "x"
+   ]
+  },
+  {
+   "sha256": "x",
+   "size_bytes": 339210234,
+   "reclaimable_bytes": 1017630702,
+   "recommended_keep": "x",
+   "duplicates": [
+    "x",
+    "x",
+    "x"
+   ]
+  },
+  {
+   "sha256": "x",
+   "size_bytes": 549171268,
+   "reclaimable_bytes": 549171268,
+   "recommended_keep": "x",
+   "duplicates": [
+    "x"
+   ]
+  }
+ ]
+}

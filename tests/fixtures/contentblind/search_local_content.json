@@ -1,0 +1,12 @@
+{
+ "total_count": 0,
+ "elapsed_ms": 0,
+ "indexing": false,
+ "progress": 0,
+ "stale_pending": 0,
+ "skipped_no_text_layer": 0,
+ "skipped_encrypted": 0,
+ "skipped_cloud_only": 0,
+ "skipped_unsupported": 0,
+ "items": []
+}

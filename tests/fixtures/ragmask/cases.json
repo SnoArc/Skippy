@@ -1,0 +1,161 @@
+[
+ {
+  "text": "担当は田中太郎です。",
+  "redactions": [
+   "田中太郎"
+  ],
+  "piece": true,
+  "want": "担当は■■■■です。"
+ },
+ {
+  "text": "担当は**田中**太郎です。",
+  "redactions": [
+   "田中太郎"
+  ],
+  "piece": true,
+  "want": "担当は**■■**■■です。"
+ },
+ {
+  "text": "担当は[田中](https://example.com/a)太郎です。",
+  "redactions": [
+   "田中太郎"
+  ],
+  "piece": true,
+  "want": "担当は[■■](■■■■■■■■■■■■■■■■■■■■■)■■です。"
+ },
+ {
+  "text": "担当は田中\n太郎です。",
+  "redactions": [
+   "田中太郎"
+  ],
+  "piece": true,
+  "want": "担当は■■\n■■です。"
+ },
+ {
+  "text": "| 担当 | 田中 | 太郎 |",
+  "redactions": [
+   "田中太郎"
+  ],
+  "piece": true,
+  "want": "| 担当 | ■■ | ■■ |"
+ },
+ {
+  "text": "- 田中\n- 太郎",
+  "redactions": [
+   "田中太郎"
+  ],
+  "piece": true,
+  "want": "- ■■\n- ■■"
+ },
+ {
+  "text": "1. 田中\n2. 太郎",
+  "redactions": [
+   "田中太郎"
+  ],
+  "piece": true,
+  "want": "1. ■■\n2. ■■"
+ },
+ {
+  "text": "田中\n\n<!-- p.3 -->\n太郎",
+  "redactions": [
+   "田中太郎"
+  ],
+  "piece": true,
+  "want": "■■\n\n<!-- p.3 -->\n■■"
+ },
+ {
+  "text": "田中\n\n<!-- p.3 -->\n太郎",
+  "redactions": [
+   "田中\n(p.3)\n太郎"
+  ],
+  "piece": true,
+  "want": "■■\n\n<!-- p.3 -->\n■■"
+ },
+ {
+  "text": "| 氏名 | 田中太郎 |\n|---|---|\n| 電話 | 012-123-4567 |",
+  "redactions": [
+   "田中太郎\n電話\n012-123-4567"
+  ],
+  "piece": true,
+  "want": "| 氏名 | ■■■■ |\n|---|---|\n| ■■ | ■■■■■■■■■■■■ |"
+ },
+ {
+  "text": "変わらない **本文** [x](y) 田中花子",
+  "redactions": [
+   "田中太郎"
+  ],
+  "piece": true,
+  "want": "変わらない **本文** [x](y) 田中花子"
+ },
+ {
+  "text": "住所は東京都中野原市青葉町12",
+  "redactions": [
+   "東京都中野原市青葉町1234番地の田中太郎"
+  ],
+  "piece": true,
+  "want": "住所は■■■■■■■■■■■■"
+ },
+ {
+  "text": "34番地の田中太郎に連絡",
+  "redactions": [
+   "東京都中野原市青葉町1234番地の田中太郎"
+  ],
+  "piece": true,
+  "want": "■■■■■■■■■に連絡"
+ },
+ {
+  "text": "34番地の田中太郎に連絡",
+  "redactions": [
+   "東京都中野原市青葉町1234番地の田中太郎"
+  ],
+  "piece": false,
+  "want": "34番地の田中太郎に連絡"
+ },
+ {
+  "text": "中野原市青葉町",
+  "redactions": [
+   "東京都中野原市青葉町1234番地の田中太郎"
+  ],
+  "piece": true,
+  "want": "■■■■■■■"
+ },
+ {
+  "text": "青葉町",
+  "redactions": [
+   "東京都中野原市青葉町1234番地の田中太郎"
+  ],
+  "piece": false,
+  "want": "青葉町"
+ },
+ {
+  "text": "a_b *c*",
+  "redactions": [
+   "ab"
+  ],
+  "piece": true,
+  "want": "■_■ *c*"
+ },
+ {
+  "text": "本文",
+  "redactions": [],
+  "piece": true,
+  "want": "本文"
+ },
+ {
+  "text": "| 田中 |\r\n|---|\r\n| 太郎 |",
+  "redactions": [
+   "田中太郎"
+  ],
+  "piece": true,
+  "want": "| ■■ |\r\n|---|\r\n| ■■ |"
+ },
+ {
+  "text": "R&amp;D 部 &lt;秘&gt; と &quot;A&quot;",
+  "redactions": [
+   "R&D 部 <秘>",
+   "\"A\""
+  ],
+  "piece": true,
+  "want": "■■amp;■ ■ &lt;■&gt; と ■quot;■■quot;"
+ }
+]

@@ -1,0 +1,41 @@
+{
+ "plan_id": "x",
+ "confirm_token": "x",
+ "action": "x",
+ "operation_type": "x",
+ "can_execute": true,
+ "total_files": 1,
+ "actionable_count": 1,
+ "skipped_count": 0,
+ "blocked_count": 0,
+ "total_bytes": 1,
+ "total_size_display": "x",
+ "creates_new_leaf_folder": false,
+ "source_breakdown": {},
+ "warnings": [
+  "x"
+ ],
+ "blocked_reasons": [],
+ "items": [
+  {
+   "source": "x",
+   "kind": "x",
+   "is_folder": false,
+   "size_bytes": 1,
+   "status": "x"
+  }
+ ],
+ "items_truncated": false,
+ "all_items": [
+  {
+   "i": 0,
+   "s": "x",
+   "st": "x",
+   "sz": 1
+  }
+ ],
+ "total_planned_items": 1,
+ "total_items_in_plan": 1,
+ "impact": [],
+ "impact_partial": false
+}

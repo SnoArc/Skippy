@@ -1,0 +1,551 @@
+{
+ "language": "ja",
+ "steps": [
+  {
+   "ask": "本文に「杭」があるファイル",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local_content\", \"arguments\": {\"query\": \"杭\"}}]}\n```",
+    "本文にはありません。名前が一致するものがあります。"
+   ],
+   "tools": [
+    {
+     "tool": "search_local_content",
+     "result": {
+      "total_count": 0,
+      "items": [],
+      "name_matches_instead": {
+       "note": "names",
+       "total_count": 2,
+       "items": [
+        {
+         "index": 1,
+         "name": "杭伏図.pdf",
+         "path": "{HOME}\\Documents\\杭伏図.pdf",
+         "type": "PDF",
+         "is_folder": false,
+         "size_bytes": 2048,
+         "created": "2025-01-02 03:04",
+         "modified": "2025-05-06 07:08"
+        },
+        {
+         "index": 2,
+         "name": "杭リスト.xlsx",
+         "path": "{HOME}\\Documents\\杭リスト.xlsx",
+         "type": "XLSX",
+         "is_folder": false,
+         "size_bytes": 2048,
+         "created": "2025-01-02 03:04",
+         "modified": "2025-05-06 07:08"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ask": "重複と掃除と容量",
+   "mode": "local",
+   "provider": "claude",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"find_duplicates\", \"arguments\": {\"path\": \"{HOME}\\\\Documents\"}}, {\"name\": \"find_cleanup_candidates\", \"arguments\": {}}, {\"name\": \"analyze_disk_usage\", \"arguments\": {\"path\": \"{HOME}\"}}]}\n```",
+    "重複が 2 組あります。"
+   ],
+   "tools": [
+    {
+     "tool": "find_duplicates",
+     "result": {
+      "duplicate_snapshot_id": "d1",
+      "group_count": 2,
+      "total_duplicate_files": 3,
+      "total_reclaimable_bytes": 5000000,
+      "complete": true,
+      "groups": [
+       {
+        "group_index": 1,
+        "size_bytes": 2000000,
+        "reclaimable_bytes": 4000000,
+        "copy_count": 2,
+        "recommended_keep": "{HOME}\\Documents\\a.pdf",
+        "duplicates": [
+         "{HOME}\\Documents\\a - コピー.pdf",
+         "{HOME}\\Documents\\a (1).pdf"
+        ]
+       },
+       {
+        "group_index": 2,
+        "size_bytes": 1000000,
+        "reclaimable_bytes": 1000000,
+        "copy_count": 1,
+        "recommended_keep": "{HOME}\\Documents\\b.pdf",
+        "duplicates": [
+         "{HOME}\\Documents\\old\\b.pdf"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "tool": "find_cleanup_candidates",
+     "result": {
+      "downloaded_installers": [
+       {
+        "path": "{HOME}\\Downloads\\setup.exe",
+        "name": "setup.exe",
+        "size_bytes": 300
+       }
+      ],
+      "downloaded_installers_total": 1,
+      "archive_folder_pairs": [
+       {
+        "archive_path": "{HOME}\\Downloads\\x.zip",
+        "folder_path": "{HOME}\\Downloads\\x",
+        "archive_size_bytes": 99,
+        "likely_backup": true
+       }
+      ],
+      "empty_folders": [
+       "{HOME}\\Documents\\空"
+      ],
+      "old_temp_files": [
+       {
+        "path": "{HOME}\\Documents\\t.tmp",
+        "size_bytes": 1
+       }
+      ]
+     }
+    },
+    {
+     "tool": "analyze_disk_usage",
+     "result": {
+      "root": "{HOME}\\Documents",
+      "total_alloc_bytes": 123456789,
+      "total_files": 10,
+      "folders": [
+       {
+        "folder": "{HOME}\\Documents",
+        "alloc_bytes": 100000000,
+        "file_count": 9
+       }
+      ],
+      "largest_files": [
+       {
+        "path": "{HOME}\\Documents\\big.iso",
+        "name": "big.iso",
+        "alloc_bytes": 90000000
+       }
+      ],
+      "by_extension": []
+     }
+    }
+   ]
+  },
+  {
+   "ask": "掃除の候補だけ",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"find_cleanup_candidates\", \"arguments\": {}}]}\n```",
+    "候補です。"
+   ],
+   "tools": [
+    {
+     "tool": "find_cleanup_candidates",
+     "result": {
+      "downloaded_installers": [
+       {
+        "path": "{HOME}\\Downloads\\setup.exe",
+        "size_bytes": 3000
+       }
+      ],
+      "archive_folder_pairs": [
+       {
+        "archive_path": "{HOME}\\Downloads\\y.zip",
+        "archive_size_bytes": 99
+       }
+      ],
+      "empty_folders": [
+       "{HOME}\\Documents\\空"
+      ],
+      "old_temp_files": []
+     }
+    }
+   ]
+  },
+  {
+   "ask": "古い版は",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"find_versions\", \"arguments\": {\"path\": \"{HOME}\\\\Documents\\\\\"}}]}\n```",
+    "確認しました。"
+   ],
+   "tools": [
+    {
+     "tool": "find_versions",
+     "result": {
+      "items": [
+       {
+        "index": 1,
+        "name": "報告_v1.docx",
+        "path": "{HOME}\\Documents\\報告_v1.docx",
+        "type": "DOCX",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "group": 1,
+        "role": "older",
+        "reason": "新しい版あり"
+       },
+       {
+        "index": 1,
+        "name": "報告_v2.docx",
+        "path": "{HOME}\\Documents\\報告_v2.docx",
+        "type": "DOCX",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "group": 1,
+        "role": "keep",
+        "reason": "最新"
+       },
+       {
+        "index": 1,
+        "name": "報告_最終.docx",
+        "path": "{HOME}\\Documents\\報告_最終.docx",
+        "type": "DOCX",
+        "is_folder": false,
+        "size_bytes": 0,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "group": 1,
+        "role": "check",
+        "reason": "日付のみ"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ask": "受信箱の整理",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"suggest_sorting\", \"arguments\": {\"whole_pc\": true, \"limit\": 2000}}]}\n```",
+    "5件です。"
+   ],
+   "tools": [
+    {
+     "tool": "suggest_sorting",
+     "result": {
+      "ok": true,
+      "whole_pc": true,
+      "total": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "a.pdf",
+        "path": "{HOME}\\Documents\\a.pdf",
+        "type": "PDF",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "destination": "{HOME}\\Documents\\PDF",
+        "reason": "PDF"
+       },
+       {
+        "path": "{HOME}\\Documents\\b.xyz",
+        "name": "b.xyz",
+        "reason": "不明",
+        "size_bytes": 10
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ask": "コード検索",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"grep_local_files\", \"arguments\": {\"pattern\": \"foo\"}}, {\"name\": \"find_orphan_scripts\", \"arguments\": {}}, {\"name\": \"search_tags\", \"arguments\": {\"tags\": [\"重要\", \"見積\"]}}, {\"name\": \"compare_folders\", \"arguments\": {\"folder_a\": \"a\", \"folder_b\": \"b\"}}]}\n```",
+    "見つかりました。"
+   ],
+   "tools": [
+    {
+     "tool": "grep_local_files",
+     "result": {
+      "items": [
+       {
+        "index": 1,
+        "name": "m.py",
+        "path": "{HOME}\\Documents\\m.py",
+        "type": "PY",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "line": 3,
+        "text": "foo()",
+        "matches": 2
+       }
+      ]
+     }
+    },
+    {
+     "tool": "find_orphan_scripts",
+     "result": {
+      "items": [
+       {
+        "index": 1,
+        "name": "s.py",
+        "path": "{HOME}\\Documents\\s.py",
+        "type": "PY",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "status": "orphan",
+        "is_entrypoint": true,
+        "script_folder": "s"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "search_tags",
+     "result": {
+      "snapshot_id": "s1",
+      "total_count": 1,
+      "page": 1,
+      "page_size": 50,
+      "page_count": 1,
+      "elapsed_ms": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "t.pdf",
+        "path": "{HOME}\\Documents\\t.pdf",
+        "type": "PDF",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "tags": [
+         "重要"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "tool": "compare_folders",
+     "result": {
+      "only_in_a": [
+       "x"
+      ],
+      "only_in_b": [],
+      "different": []
+     }
+    }
+   ]
+  },
+  {
+   "ask": "フォルダを2つ",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"list_folder\", \"arguments\": {\"path\": \"{HOME}\\\\Documents\"}}, {\"name\": \"list_folder\", \"arguments\": {\"path\": \"{HOME}\\\\Desktop\"}}]}\n```",
+    "どちらも見ました。[[rows: 4]]"
+   ],
+   "tools": [
+    {
+     "tool": "list_folder",
+     "result": {
+      "folder": "{HOME}\\Documents",
+      "total_count": 3,
+      "folders": [
+       {
+        "name": "Sub",
+        "path": "{HOME}\\Documents\\Sub"
+       }
+      ],
+      "files": [
+       {
+        "index": 1,
+        "name": "one.txt",
+        "path": "{HOME}\\Documents\\one.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 1,
+        "name": "two.txt",
+        "path": "{HOME}\\Documents\\two.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "list_folder",
+     "result": {
+      "folder": "{HOME}\\Desktop",
+      "total_count": 1,
+      "items": [
+       {
+        "index": 1,
+        "name": "desk.txt",
+        "path": "{HOME}\\Desktop\\desk.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ask": "desk を移動",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_move\", \"arguments\": {\"source_indices\": [4, 2], \"destination_dir\": \"{HOME}\\\\Documents\\\\Out\"}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "plan_move",
+     "result": {
+      "plan_id": "p9",
+      "confirm_token": "never-shown",
+      "action": "move",
+      "operation_type": "move",
+      "can_execute": true,
+      "total_files": 2,
+      "actionable_count": 2,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\Out",
+      "source_breakdown": {
+       "{HOME}\\Documents": 2
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Desktop\\desk.txt",
+        "destination": "{HOME}\\Documents\\Out\\desk.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\one.txt",
+        "destination": "{HOME}\\Documents\\Out\\one.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Desktop\\desk.txt",
+        "d": "{HOME}\\Documents\\Out\\desk.txt",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 1,
+        "s": "{HOME}\\Documents\\one.txt",
+        "d": "{HOME}\\Documents\\Out\\one.txt",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 2
+     }
+    }
+   ]
+  },
+  {
+   "ask": "名前が特殊",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"search_tags\", \"arguments\": {\"tags\": [\"x\"]}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_copy\", \"arguments\": {\"source_index\": 1, \"destination_dir\": \"{HOME}\\\\Documents\\\\Out\"}}]}\n```",
+    "使えない行でした。"
+   ],
+   "tools": [
+    {
+     "tool": "search_tags",
+     "result": {
+      "snapshot_id": "s1",
+      "total_count": 1,
+      "page": 1,
+      "page_size": 50,
+      "page_count": 1,
+      "elapsed_ms": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "bad[U+202E]fdp.exe",
+        "path": "{HOME}\\Documents\\bad[U+202E]fdp.exe",
+        "type": "EXE",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ask": "履歴は",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"list_operations\", \"arguments\": {\"query\": \"\"}}, {\"name\": \"get_local_index_status\", \"arguments\": {}}, {\"name\": \"refresh_content_index\", \"arguments\": {\"rebuild\": true}}, {\"name\": \"refresh_content_index\", \"arguments\": {\"rebuild\": false}}]}\n```",
+    "以上です。"
+   ],
+   "tools": [
+    {
+     "tool": "list_operations",
+     "result": {
+      "operations": [
+       {
+        "op_id": "o1",
+        "action": "move",
+        "lock_paths": [
+         "C:\\secret"
+        ],
+        "state": "done"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "get_local_index_status",
+     "result": {
+      "state": "ready",
+      "total_files": 5
+     }
+    }
+   ]
+  }
+ ]
+}

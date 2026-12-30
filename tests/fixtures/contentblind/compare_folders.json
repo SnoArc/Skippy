@@ -1,0 +1,23 @@
+{
+ "folder_a": "x",
+ "folder_b": "x",
+ "identical_count": 0,
+ "only_in_a_count": 1,
+ "only_in_b_count": 0,
+ "different_count": 1,
+ "skipped_cloud_hash": 0,
+ "skipped_dirs": 0,
+ "skip_note": "x",
+ "only_in_a": [
+  "x"
+ ],
+ "only_in_b": [],
+ "different": [
+  {
+   "relative_path": "x",
+   "size_a": 3,
+   "size_b": 4,
+   "reason": "x"
+  }
+ ]
+}

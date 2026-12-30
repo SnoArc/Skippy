@@ -1,0 +1,49 @@
+{
+ "total_scripts": 176,
+ "orphan_count": 3,
+ "imported_count": 47,
+ "script_group_count": 126,
+ "unknown_count": 0,
+ "total_count": 3,
+ "items_truncated": false,
+ "elapsed_ms": 428,
+ "definition": "x",
+ "items": [
+  {
+   "index": 1,
+   "name": "x",
+   "path": "x",
+   "type": "x",
+   "is_folder": false,
+   "size_bytes": 17696,
+   "modified": "x",
+   "status": "x",
+   "is_entrypoint": true,
+   "imported_by": []
+  },
+  {
+   "index": 2,
+   "name": "x",
+   "path": "x",
+   "type": "x",
+   "is_folder": false,
+   "size_bytes": 53080,
+   "modified": "x",
+   "status": "x",
+   "is_entrypoint": true,
+   "imported_by": []
+  },
+  {
+   "index": 3,
+   "name": "x",
+   "path": "x",
+   "type": "x",
+   "is_folder": false,
+   "size_bytes": 621,
+   "modified": "x",
+   "status": "x",
+   "is_entrypoint": false,
+   "imported_by": []
+  }
+ ]
+}

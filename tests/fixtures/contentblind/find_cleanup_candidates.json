@@ -1,0 +1,46 @@
+{
+ "unreadable_folders": 3,
+ "downloaded_installers": [],
+ "archive_folder_pairs": [
+  {
+   "archive_path": "x",
+   "folder_path": "x",
+   "archive_size_bytes": 34238294,
+   "likely_backup": false,
+   "note": "x"
+  },
+  {
+   "archive_path": "x",
+   "folder_path": "x",
+   "archive_size_bytes": 3279702,
+   "likely_backup": false,
+   "note": "x"
+  },
+  {
+   "archive_path": "x",
+   "folder_path": "x",
+   "archive_size_bytes": 1450154,
+   "likely_backup": false,
+   "note": "x"
+  }
+ ],
+ "empty_folders": [
+  "x",
+  "x",
+  "x"
+ ],
+ "old_temp_files": [
+  {
+   "path": "x",
+   "size_bytes": 650
+  },
+  {
+   "path": "x",
+   "size_bytes": 650
+  },
+  {
+   "path": "x",
+   "size_bytes": 1857
+  }
+ ]
+}

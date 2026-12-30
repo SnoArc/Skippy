@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "groups": 1331,
+ "groups_listed": 8,
+ "items": [
+  {
+   "path": "x",
+   "name": "x",
+   "kind": "x",
+   "group": 1,
+   "role": "x",
+   "reason": "x",
+   "size_bytes": 0,
+   "modified": "x"
+  },
+  {
+   "path": "x",
+   "name": "x",
+   "kind": "x",
+   "group": 1,
+   "role": "x",
+   "reason": "x",
+   "size_bytes": 3492880105,
+   "modified": "x"
+  },
+  {
+   "path": "x",
+   "name": "x",
+   "kind": "x",
+   "group": 2,
+   "role": "x",
+   "reason": "x",
+   "size_bytes": 43810251,
+   "modified": "x"
+  }
+ ],
+ "recoverable_bytes": 14847574555,
+ "scanned": 55657,
+ "truncated": false,
+ "elapsed_ms": 1420,
+ "note": "x"
+}

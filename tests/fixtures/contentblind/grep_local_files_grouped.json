@@ -1,0 +1,58 @@
+{
+ "unreadable_folders": 3,
+ "unreadable_files": 3,
+ "pattern": "x",
+ "group_by_project": true,
+ "files_scanned": 1606,
+ "files_matched": 53,
+ "total_count": 14,
+ "truncated": false,
+ "skipped_cloud_only": 0,
+ "elapsed_ms": 13660,
+ "note": "x",
+ "partly_scanned": [
+  "x",
+  "x"
+ ],
+ "items": [
+  {
+   "index": 1,
+   "name": "x",
+   "path": "x",
+   "is_folder": true,
+   "project_type": "x",
+   "matches": 5,
+   "matched_files": [
+    "x",
+    "x",
+    "x"
+   ]
+  },
+  {
+   "index": 2,
+   "name": "x",
+   "path": "x",
+   "is_folder": true,
+   "project_type": "x",
+   "matches": 5,
+   "matched_files": [
+    "x",
+    "x",
+    "x"
+   ]
+  },
+  {
+   "index": 3,
+   "name": "x",
+   "path": "x",
+   "is_folder": true,
+   "project_type": "x",
+   "matches": 5,
+   "matched_files": [
+    "x",
+    "x",
+    "x"
+   ]
+  }
+ ]
+}

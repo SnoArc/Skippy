@@ -1,0 +1,574 @@
+{
+ "language": "ja",
+ "steps": [
+  {
+   "op": "pipeline",
+   "preset": "photos_clean",
+   "label": "写真",
+   "folder": "{HOME}\\Documents",
+   "tools": [
+    {
+     "tool": "run_pipeline",
+     "result": {
+      "ok": true,
+      "run_id": "r1",
+      "preset_name": "写真",
+      "source_files_total": 115,
+      "dedup_skipped": 4,
+      "kept_units": 2,
+      "elapsed_ms": 9,
+      "read_errors": 1,
+      "skipped_private": 2,
+      "funnel": [
+       {
+        "stage": "scan",
+        "label": "対象",
+        "remaining": 115,
+        "removed": 0
+       },
+       {
+        "stage": "topic",
+        "remaining": 2,
+        "removed": 113
+       }
+      ],
+      "buckets": [
+       {
+        "name": "N1",
+        "count": 1
+       }
+      ],
+      "items": [
+       {
+        "index": 1,
+        "name": "a.xlsx",
+        "path": "{HOME}\\Documents\\a.xlsx",
+        "type": "XLSX",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "unit_label": "Sheet 1",
+        "bucket": "N1"
+       },
+       {
+        "index": 1,
+        "name": "b.jpg",
+        "path": "{HOME}\\Documents\\b.jpg",
+        "type": "JPG",
+        "is_folder": false,
+        "size_bytes": 3000000,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "width": 640,
+        "height": 480
+       }
+      ]
+     },
+     "progress": {
+      "current": 5,
+      "total": 10
+     }
+    }
+   ]
+  },
+  {
+   "op": "pipeline_plan",
+   "args": {
+    "run_id": "r1",
+    "output_mode": "split_batches",
+    "split_batches": 4,
+    "operation": "copy",
+    "destination_dir": "{HOME}\\Documents\\Out"
+   },
+   "question": "4 つに分ける",
+   "tools": [
+    {
+     "tool": "plan_pipeline_output",
+     "result": {
+      "plan_id": "q1",
+      "confirm_token": "never-shown",
+      "action": "copy",
+      "operation_type": "copy",
+      "can_execute": true,
+      "total_files": 1,
+      "actionable_count": 1,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\Out\\1",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\a.xlsx",
+        "destination": "{HOME}\\Documents\\Out\\1\\a.xlsx",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\a.xlsx",
+        "d": "{HOME}\\Documents\\Out\\1\\a.xlsx",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "ask": "そのうち N1 だけ",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"run_pipeline\", \"arguments\": {\"action\": \"refine\", \"run_id\": \"r1\"}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_pipeline_output\", \"arguments\": {\"run_id\": \"r1\", \"output_mode\": \"report_only\"}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "run_pipeline",
+     "result": {
+      "ok": true,
+      "run_id": "r1",
+      "preset_name": "写真",
+      "source_files_total": 115,
+      "dedup_skipped": 4,
+      "kept_units": 2,
+      "elapsed_ms": 9,
+      "read_errors": 1,
+      "skipped_private": 2,
+      "funnel": [
+       {
+        "stage": "scan",
+        "label": "対象",
+        "remaining": 115,
+        "removed": 0
+       },
+       {
+        "stage": "topic",
+        "remaining": 2,
+        "removed": 113
+       }
+      ],
+      "buckets": [
+       {
+        "name": "N1",
+        "count": 1
+       }
+      ],
+      "items": [
+       {
+        "index": 1,
+        "name": "a.xlsx",
+        "path": "{HOME}\\Documents\\a.xlsx",
+        "type": "XLSX",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "unit_label": "Sheet 1",
+        "bucket": "N1"
+       },
+       {
+        "index": 1,
+        "name": "b.jpg",
+        "path": "{HOME}\\Documents\\b.jpg",
+        "type": "JPG",
+        "is_folder": false,
+        "size_bytes": 3000000,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "width": 640,
+        "height": 480
+       }
+      ]
+     }
+    },
+    {
+     "tool": "plan_pipeline_output",
+     "result": {
+      "plan_id": "q2",
+      "confirm_token": "never-shown",
+      "action": "copy",
+      "operation_type": "copy",
+      "can_execute": true,
+      "total_files": 1,
+      "actionable_count": 1,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\Out",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\a.xlsx",
+        "destination": "{HOME}\\Documents\\Out\\a.csv",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\a.xlsx",
+        "d": "{HOME}\\Documents\\Out\\a.csv",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "op": "pipeline",
+   "preset": "",
+   "label": "",
+   "folder": "{HOME}\\Documents",
+   "stages": [
+    {
+     "name": "x"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "run_pipeline",
+     "error": "条件がありません"
+    }
+   ]
+  },
+  {
+   "op": "retry",
+   "turn": 3,
+   "tools": [
+    {
+     "tool": "run_pipeline",
+     "result": {
+      "ok": true,
+      "run_id": "r1",
+      "preset_name": "写真",
+      "source_files_total": 115,
+      "dedup_skipped": 4,
+      "kept_units": 2,
+      "elapsed_ms": 9,
+      "read_errors": 1,
+      "skipped_private": 2,
+      "funnel": [
+       {
+        "stage": "scan",
+        "label": "対象",
+        "remaining": 115,
+        "removed": 0
+       },
+       {
+        "stage": "topic",
+        "remaining": 2,
+        "removed": 113
+       }
+      ],
+      "buckets": [
+       {
+        "name": "N1",
+        "count": 1
+       }
+      ],
+      "items": [
+       {
+        "index": 1,
+        "name": "a.xlsx",
+        "path": "{HOME}\\Documents\\a.xlsx",
+        "type": "XLSX",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "unit_label": "Sheet 1",
+        "bucket": "N1"
+       },
+       {
+        "index": 1,
+        "name": "b.jpg",
+        "path": "{HOME}\\Documents\\b.jpg",
+        "type": "JPG",
+        "is_folder": false,
+        "size_bytes": 3000000,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "width": 640,
+        "height": 480
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "pipeline",
+   "preset": "p",
+   "label": "P",
+   "folder": "{HOME}\\Documents",
+   "tools": [
+    {
+     "tool": "run_pipeline",
+     "wait": true
+    }
+   ]
+  },
+  {
+   "op": "stop"
+  },
+  {
+   "op": "loose",
+   "question": "/sort 未整理のファイルを片付けて",
+   "tools": [
+    {
+     "tool": "suggest_sorting",
+     "result": {
+      "total": 4,
+      "skipped_in_own_folder": 7,
+      "items": [
+       {
+        "index": 1,
+        "name": "a.pdf",
+        "path": "{HOME}\\Documents\\a.pdf",
+        "type": "PDF",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "destination": "{HOME}\\Documents\\PDF"
+       },
+       {
+        "index": 1,
+        "name": "b.pdf",
+        "path": "{HOME}\\Documents\\b.pdf",
+        "type": "PDF",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "destination": "{HOME}\\Documents\\PDF"
+       },
+       {
+        "index": 1,
+        "name": "c.zip",
+        "path": "{HOME}\\Documents\\c.zip",
+        "type": "ZIP",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "destination": "{HOME}\\Documents\\ZIP"
+       },
+       {
+        "index": 1,
+        "name": "d.???",
+        "path": "{HOME}\\Documents\\d.???",
+        "type": "???",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     },
+     "progress": {
+      "done": 1
+     }
+    },
+    {
+     "tool": "plan_organize",
+     "result": {
+      "plan_id": "l1",
+      "confirm_token": "never-shown",
+      "action": "move",
+      "operation_type": "move",
+      "can_execute": true,
+      "total_files": 1,
+      "actionable_count": 1,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\PDF",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\a.pdf",
+        "destination": "{HOME}\\Documents\\PDF\\a.pdf",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\a.pdf",
+        "d": "{HOME}\\Documents\\PDF\\a.pdf",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "op": "loose",
+   "question": "/sort 未整理",
+   "tools": [
+    {
+     "tool": "suggest_sorting",
+     "result": {
+      "total": 1,
+      "items": [
+       {
+        "index": 1,
+        "name": "d.???",
+        "path": "{HOME}\\Documents\\d.???",
+        "type": "???",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "loose",
+   "question": "/sort 未整理",
+   "tools": [
+    {
+     "tool": "suggest_sorting",
+     "error": "止まりました"
+    }
+   ]
+  },
+  {
+   "op": "loose",
+   "question": "/sort 未整理",
+   "tools": [
+    {
+     "tool": "suggest_sorting",
+     "wait": true
+    }
+   ]
+  },
+  {
+   "op": "stop"
+  },
+  {
+   "op": "retry",
+   "turn": 8,
+   "tools": [
+    {
+     "tool": "suggest_sorting",
+     "result": {
+      "total": 0,
+      "items": []
+     }
+    }
+   ]
+  },
+  {
+   "op": "sort_plan",
+   "operation": "move",
+   "items": [
+    [
+     "{HOME}\\Documents\\a.txt",
+     "{HOME}\\Documents\\Out\\X"
+    ],
+    [
+     "{HOME}\\Documents\\b.txt",
+     "{HOME}\\Documents\\Out\\x\\"
+    ],
+    [
+     "{HOME}\\Documents\\c.txt",
+     "{HOME}\\Documents\\Out\\Y"
+    ]
+   ],
+   "tools": [
+    {
+     "tool": "plan_organize",
+     "result": {
+      "plan_id": "z1",
+      "confirm_token": "never-shown",
+      "action": "move",
+      "operation_type": "move",
+      "can_execute": true,
+      "total_files": 1,
+      "actionable_count": 1,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\Out\\X",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\a.txt",
+        "destination": "{HOME}\\Documents\\Out\\X\\a.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\a.txt",
+        "d": "{HOME}\\Documents\\Out\\X\\a.txt",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "ask": "/sort 見積の Excel を集めて",
+   "mode": "local",
+   "llm": [
+    "どのフォルダですか？"
+   ]
+  },
+  {
+   "ask": "/sort-shallow Desktop を整理",
+   "mode": "local",
+   "llm": [
+    "わかりました。"
+   ]
+  }
+ ]
+}

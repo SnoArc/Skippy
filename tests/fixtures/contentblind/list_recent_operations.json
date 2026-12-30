@@ -1,0 +1,58 @@
+{
+ "operations": [
+  {
+   "op_id": "x",
+   "timestamp_utc": "x",
+   "operation_type": "x",
+   "state": "x",
+   "undone": false,
+   "item_count": 3,
+   "sample_items": [
+    {
+     "source": "x",
+     "destination": "x"
+    },
+    {
+     "source": "x",
+     "destination": "x"
+    },
+    {
+     "source": "x",
+     "destination": "x"
+    }
+   ]
+  },
+  {
+   "op_id": "x",
+   "timestamp_utc": "x",
+   "operation_type": "x",
+   "state": "x",
+   "undone": false,
+   "item_count": 2,
+   "sample_items": [
+    {
+     "source": "x",
+     "destination": "x"
+    },
+    {
+     "source": "x",
+     "destination": "x"
+    }
+   ]
+  },
+  {
+   "op_id": "x",
+   "timestamp_utc": "x",
+   "operation_type": "x",
+   "state": "x",
+   "undone": false,
+   "item_count": 1,
+   "sample_items": [
+    {
+     "source": "x",
+     "destination": "x"
+    }
+   ]
+  }
+ ]
+}

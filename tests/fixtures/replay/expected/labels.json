@@ -1,0 +1,124 @@
+{
+    "chat": {
+        "title": "copy the plans of Yamada & Sons",
+        "turns": [
+            {
+                "activity": "■ Step 1 — model reply (replay)\n    Output: Where should I save them?\n    [[choices: Desktop\\\\Yamada & Sons (suggested) | Documents\\\\Yamada & Sons | @browse | @type]]\n",
+                "answer": "Where should I save them?",
+                "choices": [
+                    "Desktop\\Yamada & Sons (suggested)",
+                    "Documents\\Yamada & Sons",
+                    "@browse",
+                    "@type"
+                ],
+                "docCache": "",
+                "docName": "",
+                "docText": "",
+                "effort": "medium",
+                "error": "",
+                "info": "replay",
+                "mode": "local",
+                "model": "test",
+                "nasEmptied": [
+                ],
+                "nasOpId": "",
+                "nasOpSummary": "",
+                "nasPlan": {
+                },
+                "nasPlanState": "",
+                "nasRefsState": "",
+                "nasResults": {
+                },
+                "nasSwept": false,
+                "provider": "claude",
+                "question": "copy the plans of Yamada & Sons",
+                "retryArgs": {
+                },
+                "sources": "",
+                "state": "done",
+                "thinking": ""
+            }
+        ]
+    },
+    "events": [
+        {
+            "step": "labels"
+        },
+        {
+            "labels": [
+                "/sort  Find & group PDF files",
+                "/tidy  Organize loose Desktop files",
+                "/dupes  Find duplicate files",
+                "/space  See what uses the disk",
+                "Tags & saved searches",
+                "⭐ Plans & photos",
+                "Plans & photos"
+            ]
+        },
+        {
+            "step": "labels"
+        },
+        {
+            "labels": [
+                "Summarize selected knowledge docs",
+                "Check specs & thresholds with citations",
+                "Compare requirements in a table",
+                "Explain procedure step by step",
+                "Tags & saved searches",
+                "⭐ Plans & photos",
+                "Plans & photos"
+            ]
+        },
+        {
+            "step": "labels"
+        },
+        {
+            "labels": [
+                "Polish & tighten a draft",
+                "Create a pre-work checklist",
+                "Write an Excel formula",
+                "Translate Japanese / English",
+                "Tags & saved searches",
+                "⭐ Plans & photos",
+                "Plans & photos"
+            ]
+        },
+        {
+            "step": "copy the plans of Yamada & Sons"
+        },
+        {
+            "send": {
+                "messages": 1,
+                "new": [
+                    {
+                        "role": "user",
+                        "text": "copy the plans of Yamada & Sons"
+                    }
+                ],
+                "provider": "claude",
+                "purpose": "Local PC",
+                "turn": 1
+            }
+        },
+        {
+            "step": "labels"
+        },
+        {
+            "labels": [
+                "/sort  Find & group PDF files",
+                "/tidy  Organize loose Desktop files",
+                "/dupes  Find duplicate files",
+                "/space  See what uses the disk",
+                "Desktop\\Yamada & Sons (suggested)",
+                "Documents\\Yamada & Sons",
+                "Choose another folder…",
+                "Type my own name",
+                "Tags & saved searches",
+                "⭐ Plans & photos",
+                "Plans & photos"
+            ]
+        }
+    ],
+    "problems": [
+    ]
+}

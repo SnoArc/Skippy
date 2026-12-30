@@ -1,0 +1,295 @@
+{
+ "language": "ja",
+ "steps": [
+  {
+   "ask": "書類を探して",
+   "mode": "local",
+   "provider": "claude",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local_content\", \"arguments\": {\"query\": \"田中\"}}]}\n```",
+    "3 件です。"
+   ],
+   "tools": [
+    {
+     "tool": "search_local_content",
+     "result": {
+      "snapshot_id": "s0",
+      "total_count": 3,
+      "page": 1,
+      "page_size": 20,
+      "page_count": 1,
+      "elapsed_ms": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "k.pdf",
+        "path": "{HOME}\\Documents\\k.pdf",
+        "type": "PDF",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "snippet": "田中病院 秘密の本文"
+       },
+       {
+        "index": 1,
+        "name": "l.pdf",
+        "path": "{HOME}\\Documents\\l.pdf",
+        "type": "PDF",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "snippet": "田中 別の本文"
+       },
+       {
+        "index": 1,
+        "name": "m.pdf",
+        "path": "{HOME}\\Documents\\m.pdf",
+        "type": "PDF",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ask": "1 をまとめて",
+   "mode": "local",
+   "provider": "claude",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_organize\", \"arguments\": {\"operation\": \"move\", \"buckets\": [{\"name\": \"田中病院\", \"destination_dir\": \"{HOME}\\\\Documents\\\\Out\\\\田中病院\", \"source_indices\": [1]}]}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "plan_organize",
+     "result": {
+      "plan_id": "k1",
+      "confirm_token": "never-shown",
+      "action": "move",
+      "operation_type": "move",
+      "can_execute": true,
+      "total_files": 1,
+      "actionable_count": 1,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\Out\\田中病院",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\k.pdf",
+        "destination": "{HOME}\\Documents\\Out\\田中病院\\k.pdf",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\k.pdf",
+        "d": "{HOME}\\Documents\\Out\\田中病院\\k.pdf",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "op": "execute",
+   "turn": 1,
+   "tools": [
+    {
+     "tool": "execute_plan",
+     "result": {
+      "op_id": "k",
+      "succeeded": 1,
+      "failed": 0,
+      "total_files": 1,
+      "summary": "田中病院へ 1 件"
+     }
+    }
+   ]
+  },
+  {
+   "ask": "どこへ行った",
+   "mode": "local",
+   "provider": "google",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"list_folder\", \"arguments\": {\"path\": \"{HOME}\\\\Documents\\\\Out\\\\田中病院\"}}]}\n```",
+    "田中病院 です。"
+   ],
+   "tools": [
+    {
+     "tool": "list_folder",
+     "error": "田中病院 が見つかりません"
+    }
+   ]
+  },
+  {
+   "ask": "本文を読んで",
+   "mode": "local",
+   "provider": "llama",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"read_text_preview\", \"arguments\": {\"path\": \"{HOME}\\\\Documents\\\\k.pdf\"}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"run_pipeline\", \"arguments\": {\"content_blind\": true, \"preset\": \"x\"}}]}\n```",
+    "田中病院の図面です。"
+   ],
+   "tools": [
+    {
+     "tool": "read_text_preview",
+     "result": {
+      "text": "田中病院 秘密の本文"
+     }
+    },
+    {
+     "tool": "run_pipeline",
+     "error": "x がありません"
+    }
+   ]
+  },
+  {
+   "ask": "クラウドで続き",
+   "mode": "local",
+   "provider": "google",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local_content\", \"arguments\": {\"query\": \"秘密\"}}, {\"name\": \"run_pipeline\", \"arguments\": {\"content_blind\": false, \"preset\": \"x\"}}]}\n```",
+    "1 件です。"
+   ],
+   "tools": [
+    {
+     "tool": "search_local_content",
+     "result": {
+      "snapshot_id": "s1",
+      "total_count": 1,
+      "page": 1,
+      "page_size": 20,
+      "page_count": 1,
+      "elapsed_ms": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "k.pdf",
+        "path": "{HOME}\\Documents\\k.pdf",
+        "type": "PDF",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "snippet": "田中病院 秘密の本文"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "run_pipeline",
+     "error": "x がありません"
+    }
+   ]
+  },
+  {
+   "ask": "Claude に質問",
+   "mode": "local",
+   "provider": "claude",
+   "llm": [
+    "Claude の答えです。"
+   ]
+  },
+  {
+   "ask": "失敗する質問",
+   "mode": "local",
+   "provider": "google",
+   "llm": [
+    {
+     "fail": "切断"
+    }
+   ]
+  },
+  {
+   "ask": "後の質問",
+   "mode": "local",
+   "provider": "google",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"後\"}}]}\n```",
+    "後の答えです。"
+   ],
+   "tools": [
+    {
+     "tool": "search_local",
+     "result": {
+      "snapshot_id": "s1",
+      "total_count": 2,
+      "page": 1,
+      "page_size": 20,
+      "page_count": 1,
+      "elapsed_ms": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "後1.txt",
+        "path": "{HOME}\\Documents\\後1.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 2,
+        "name": "後2.txt",
+        "path": "{HOME}\\Documents\\後2.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "retry",
+   "turn": 6,
+   "provider": "google",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"get_file_info\", \"arguments\": {\"source_index\": 1}}]}\n```",
+    "やり直しました。"
+   ],
+   "tools": [
+    {
+     "tool": "get_file_info",
+     "result": {
+      "path": "{HOME}\\Documents\\k.pdf"
+     }
+    }
+   ]
+  },
+  {
+   "ask": "そのあと",
+   "mode": "local",
+   "provider": "google",
+   "doc": "添付の本文",
+   "llm": [
+    "はい。"
+   ]
+  },
+  {
+   "op": "reload"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "language": "en",
+ "size": [
+  1100,
+  800
+ ],
+ "steps": [
+  {
+   "op": "labels",
+   "mode": "local",
+   "shot": "start_local"
+  },
+  {
+   "op": "labels",
+   "mode": "rag",
+   "shot": "start_rag"
+  },
+  {
+   "op": "labels",
+   "mode": "normal"
+  },
+  {
+   "ask": "copy the plans of Yamada & Sons",
+   "mode": "local",
+   "llm": [
+    "Where should I save them?\n[[choices: Desktop\\\\Yamada & Sons (suggested) | Documents\\\\Yamada & Sons | @browse | @type]]"
+   ],
+   "shot": "choices"
+  },
+  {
+   "op": "labels",
+   "mode": "local"
+  }
+ ]
+}

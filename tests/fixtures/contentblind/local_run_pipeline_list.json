@@ -1,0 +1,36 @@
+{
+ "ok": true,
+ "presets": [
+  {
+   "name": "x",
+   "description": "x",
+   "unit": "x",
+   "types": [
+    "x",
+    "x",
+    "x",
+    "x",
+    "x"
+   ],
+   "builtin": true
+  },
+  {
+   "name": "x",
+   "description": "x",
+   "unit": "x",
+   "types": [
+    "x",
+    "x",
+    "x"
+   ],
+   "builtin": true
+  },
+  {
+   "name": "x",
+   "description": "x",
+   "unit": "x",
+   "types": [],
+   "builtin": true
+  }
+ ]
+}

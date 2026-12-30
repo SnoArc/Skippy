@@ -1,0 +1,1432 @@
+{
+    "chat": {
+        "title": "Documents を整理",
+        "turns": [
+            {
+                "activity": "■ ステップ 1 — モデル応答（replay）\n    出力: ```json\n    {\"tool_calls\": [{\"name\": \"list_folder\", \"arguments\": {\"path\": \"<HOME>\\\\Documents\"}}]}\n    ```\n    → ツール呼び出し 1 件\n→ list_folder {\"path\":\"<HOME>\\\\Documents\"}\n← list_folder: total_count=4 · items=4\n■ ステップ 2 — モデル応答（replay）\n    出力: ```json\n    {\"tool_calls\": [{\"name\": \"plan_move\", \"arguments\": {\"sources\": [\"<HOME>\\\\Documents\\\\one.txt\"], \"destination_dir\": \"<HOME>\\\\Documents\\\\Out\"}}]}\n    ```\n    → ツール呼び出し 1 件\n→ plan_move {\"destination_dir\":\"<HOME>\\\\Documents\\\\Out\",\"sources\":[\"<HOME>\\\\Documents\\\\one.txt\"]}\n← plan_move: items=1 · 実行可=1 スキップ=0 ブロック=0\n",
+                "answer": "**移動計画**を作成しました（対象: **1 件**・合計 **4 KB**）。\n- 1 ファイル（TXT 1）: `~\\Documents` → `~\\Documents\\Out`\n\n下のテーブルで内容をご確認のうえ、「**✓ 実行する**」ボタンを押してください。",
+                "choices": [
+                ],
+                "docCache": "",
+                "docName": "",
+                "docText": "",
+                "effort": "medium",
+                "error": "",
+                "info": "ローカル PC MCP · 計画作成完了",
+                "mode": "local",
+                "model": "test",
+                "nasEmptied": [
+                    "<HOME>\\Documents\\空1",
+                    "<HOME>\\Documents\\空2"
+                ],
+                "nasOpId": "loc1",
+                "nasOpSummary": "戻しました。\n🔗 参照も戻しました",
+                "nasPlan": {
+                    "action": "move",
+                    "actionable_count": 1,
+                    "blocked_count": 0,
+                    "blocked_reasons": [
+                    ],
+                    "can_execute": true,
+                    "confirm_token": "never-shown",
+                    "destination_root": "<HOME>\\Documents\\Out",
+                    "items": [
+                        {
+                            "destination": "<HOME>\\Documents\\Out\\one.txt",
+                            "is_folder": false,
+                            "kind": "file",
+                            "size_bytes": 2048,
+                            "source": "<HOME>\\Documents\\one.txt",
+                            "status": "ok"
+                        }
+                    ],
+                    "operation_type": "move",
+                    "plan_id": "a1",
+                    "skipped_count": 0,
+                    "source_breakdown": {
+                        "<HOME>\\Documents": 1
+                    },
+                    "total_files": 1,
+                    "total_planned_items": 1,
+                    "total_size_display": "4 KB",
+                    "warnings": [
+                    ]
+                },
+                "nasPlanState": "undone",
+                "nasRefsState": "done",
+                "nasResults": {
+                    "items": [
+                        {
+                            "created": "2025-01-02 03:04",
+                            "index": 1,
+                            "is_folder": false,
+                            "modified": "2025-05-06 07:08",
+                            "name": "one.txt",
+                            "path": "<HOME>\\Documents\\one.txt",
+                            "size_bytes": 2048,
+                            "type": "TXT"
+                        },
+                        {
+                            "created": "2025-01-02 03:04",
+                            "index": 2,
+                            "is_folder": false,
+                            "modified": "2025-05-06 07:08",
+                            "name": "two.txt",
+                            "path": "<HOME>\\Documents\\two.txt",
+                            "size_bytes": 2048,
+                            "type": "TXT"
+                        },
+                        {
+                            "created": "2025-01-02 03:04",
+                            "index": 3,
+                            "is_folder": false,
+                            "modified": "2025-05-06 07:08",
+                            "name": "three.txt",
+                            "path": "<HOME>\\Documents\\three.txt",
+                            "size_bytes": 2048,
+                            "type": "TXT"
+                        },
+                        {
+                            "created": "2025-01-02 03:04",
+                            "index": 1,
+                            "is_folder": true,
+                            "modified": "2025-05-06 07:08",
+                            "name": "Sub",
+                            "path": "<HOME>\\Documents\\Sub",
+                            "size_bytes": 2048,
+                            "type": ""
+                        }
+                    ],
+                    "listed_folder": "<HOME>\\Documents",
+                    "row_base": 0,
+                    "title": "フォルダ一覧: <HOME>\\Documents",
+                    "total_count": 4
+                },
+                "nasSwept": true,
+                "provider": "claude",
+                "question": "Documents を整理",
+                "retryArgs": {
+                },
+                "sources": "使用したローカルPCツール: フォルダ一覧取得 → 移動計画作成",
+                "state": "done",
+                "thinking": ""
+            },
+            {
+                "activity": "",
+                "answer": "**ごみ箱へ移動する計画**を作成しました（対象: **1 件**・合計 **4 KB**）。下のテーブルで内容をご確認のうえ、「**✓ 実行する**」ボタンを押してください。\n\n- 1 ファイル（- 1） ← `~\\Documents`",
+                "choices": [
+                ],
+                "docCache": "",
+                "docName": "",
+                "docText": "",
+                "effort": "medium",
+                "error": "",
+                "info": "",
+                "mode": "local",
+                "model": "test",
+                "nasEmptied": [
+                ],
+                "nasOpId": "",
+                "nasOpSummary": "",
+                "nasPlan": {
+                    "action": "recycle",
+                    "actionable_count": 1,
+                    "blocked_count": 0,
+                    "blocked_reasons": [
+                    ],
+                    "can_execute": true,
+                    "confirm_token": "never-shown",
+                    "destination_root": "",
+                    "items": [
+                        {
+                            "destination": "",
+                            "is_folder": false,
+                            "kind": "file",
+                            "size_bytes": 2048,
+                            "source": "<HOME>\\Documents\\空1",
+                            "status": "ok"
+                        }
+                    ],
+                    "operation_type": "recycle",
+                    "plan_id": "a2",
+                    "skipped_count": 0,
+                    "source_breakdown": {
+                        "<HOME>\\Documents": 1
+                    },
+                    "total_files": 1,
+                    "total_planned_items": 1,
+                    "total_size_display": "4 KB",
+                    "warnings": [
+                    ]
+                },
+                "nasPlanState": "cancelled",
+                "nasRefsState": "",
+                "nasResults": {
+                    "loading": false
+                },
+                "nasSwept": false,
+                "provider": "claude",
+                "question": "（自動提案）移動で空になったフォルダ 2 件をごみ箱へ",
+                "retryArgs": {
+                },
+                "sources": "",
+                "state": "done",
+                "thinking": ""
+            },
+            {
+                "activity": "■ ステップ 1 — モデル応答（replay）\n    出力: ```json\n    {\"tool_calls\": [{\"name\": \"plan_recycle\", \"arguments\": {\"targets\": [\"C:\\\\Windows\"]}}]}\n    ```\n    → ツール呼び出し 1 件\n→ plan_recycle {\"targets\":[\"C:\\\\Windows\"]}\n← plan_recycle: items=1 · 実行可=0 スキップ=0 ブロック=1\n■ ステップ 2 — モデル応答（replay）\n    出力: ```json\n    {\"tool_calls\": [{\"name\": \"plan_recycle\", \"arguments\": {\"targets\": [\"C:\\\\Windows\"]}}]}\n    ```\n    → ツール呼び出し 1 件\n→ plan_recycle {\"targets\":[\"C:\\\\Windows\"]}\n← plan_recycle: items=1 · 実行可=0 スキップ=0 ブロック=1\n",
+                "answer": "**ごみ箱へ移動計画**はまだ実行できません:\n- システムフォルダです\n- ブロックされた項目: **1 件**\n  - 保護されています\n**次にできること:**\n- 保存先を変えるか、対象のフォルダや種類を絞ってください。\n\n上記のブロック理由をご確認のうえ、保護対象フォルダはエクスプローラーから直接操作してください。",
+                "choices": [
+                ],
+                "docCache": "",
+                "docName": "",
+                "docText": "",
+                "effort": "medium",
+                "error": "",
+                "info": "ローカル PC MCP · 計画作成完了",
+                "mode": "local",
+                "model": "test",
+                "nasEmptied": [
+                ],
+                "nasOpId": "",
+                "nasOpSummary": "",
+                "nasPlan": {
+                    "action": "recycle",
+                    "actionable_count": 0,
+                    "all_items": [
+                        {
+                            "d": "",
+                            "i": 0,
+                            "s": "C:\\Windows",
+                            "st": "blocked",
+                            "sz": 2048
+                        }
+                    ],
+                    "blocked_count": 1,
+                    "blocked_reasons": [
+                        "システムフォルダです"
+                    ],
+                    "can_execute": false,
+                    "confirm_token": "never-shown",
+                    "destination_root": "",
+                    "items": [
+                        {
+                            "reason": "保護されています",
+                            "source": "C:\\Windows",
+                            "status": "blocked"
+                        }
+                    ],
+                    "operation_type": "recycle",
+                    "plan_id": "a3",
+                    "skipped_count": 0,
+                    "source_breakdown": {
+                        "<HOME>\\Documents": 1
+                    },
+                    "total_files": 0,
+                    "total_planned_items": 1,
+                    "total_size_display": "4 KB",
+                    "warnings": [
+                    ]
+                },
+                "nasPlanState": "pending",
+                "nasRefsState": "",
+                "nasResults": {
+                },
+                "nasSwept": false,
+                "provider": "claude",
+                "question": "消して",
+                "retryArgs": {
+                },
+                "sources": "使用したローカルPCツール: ごみ箱移動計画 → ごみ箱移動計画",
+                "state": "done",
+                "thinking": ""
+            },
+            {
+                "activity": "■ ステップ 1 — モデル応答（replay）\n    出力: ```json\n    {\"tool_calls\": [{\"name\": \"plan_copy\", \"arguments\": {\"sources\": [\"<HOME>\\\\Documents\\\\one.txt\"], \"destination_dir\": \"<HOME>\\\\Documents\\\\Out\"}}]}\n    ```\n    → ツール呼び出し 1 件\n→ plan_copy {\"destination_dir\":\"<HOME>\\\\Documents\\\\Out\",\"sources\":[\"<HOME>\\\\Documents\\\\one.txt\"]}\n← plan_copy: items=1 · 実行可=0 スキップ=1 ブロック=0\n■ ステップ 2 — モデル応答（replay）\n    出力: ```json\n    {\"tool_calls\": [{\"name\": \"plan_copy\", \"arguments\": {\"sources\": [\"<HOME>\\\\Documents\\\\one.txt\"], \"destination_dir\": \"<HOME>\\\\Documents\\\\Out\"}}]}\n    ```\n    → ツール呼び出し 1 件\n→ plan_copy {\"destination_dir\":\"<HOME>\\\\Documents\\\\Out\",\"sources\":[\"<HOME>\\\\Documents\\\\one.txt\"]}\n← plan_copy: items=1 · 実行可=0 スキップ=1 ブロック=0\n",
+                "answer": "実行する項目がありません（**1 件**すべてスキップされました）。\n- 同じファイルがあります\n\n条件を絞り込むか、保存先を変更してもう一度お試しください。",
+                "choices": [
+                ],
+                "docCache": "",
+                "docName": "",
+                "docText": "",
+                "effort": "medium",
+                "error": "",
+                "info": "ローカル PC MCP · 計画作成完了",
+                "mode": "local",
+                "model": "test",
+                "nasEmptied": [
+                ],
+                "nasOpId": "",
+                "nasOpSummary": "",
+                "nasPlan": {
+                    "action": "copy",
+                    "actionable_count": 0,
+                    "all_items": [
+                    ],
+                    "blocked_count": 0,
+                    "blocked_reasons": [
+                    ],
+                    "can_execute": false,
+                    "confirm_token": "never-shown",
+                    "destination_root": "<HOME>\\Documents\\Out",
+                    "items": [
+                        {
+                            "reason": "同じファイルがあります",
+                            "source": "<HOME>\\Documents\\one.txt",
+                            "status": "skip"
+                        }
+                    ],
+                    "operation_type": "copy",
+                    "plan_id": "a4",
+                    "skipped_count": 1,
+                    "source_breakdown": {
+                        "<HOME>\\Documents": 1
+                    },
+                    "total_files": 0,
+                    "total_planned_items": 1,
+                    "total_size_display": "4 KB",
+                    "warnings": [
+                    ]
+                },
+                "nasPlanState": "pending",
+                "nasRefsState": "",
+                "nasResults": {
+                },
+                "nasSwept": false,
+                "provider": "claude",
+                "question": "もうある物をコピー",
+                "retryArgs": {
+                },
+                "sources": "使用したローカルPCツール: コピー計画作成 → コピー計画作成",
+                "state": "done",
+                "thinking": ""
+            },
+            {
+                "activity": "■ ステップ 1 — モデル応答（replay）\n    出力: ```json\n    {\"tool_calls\": [{\"name\": \"plan_rename\", \"arguments\": {\"path\": \"<HOME>\\\\Documents\\\\none\", \"new_name\": \"x\"}}]}\n    ```\n    → ツール呼び出し 1 件\n→ plan_rename {\"new_name\":\"x\",\"path\":\"<HOME>\\\\Documents\\\\none\"}\n← plan_rename: items=0 · 実行可=0 スキップ=0 ブロック=0\n■ ステップ 2 — モデル応答（replay）\n    出力: 見つかりませんでした。別の名前で試してください。\n",
+                "answer": "見つかりませんでした。別の名前で試してください。",
+                "choices": [
+                ],
+                "docCache": "",
+                "docName": "",
+                "docText": "",
+                "effort": "medium",
+                "error": "",
+                "info": "replay",
+                "mode": "local",
+                "model": "test",
+                "nasEmptied": [
+                ],
+                "nasOpId": "",
+                "nasOpSummary": "",
+                "nasPlan": {
+                },
+                "nasPlanState": "",
+                "nasRefsState": "",
+                "nasResults": {
+                },
+                "nasSwept": false,
+                "provider": "claude",
+                "question": "空の計画",
+                "retryArgs": {
+                },
+                "sources": "使用したローカルPCツール: 名前変更計画",
+                "state": "done",
+                "thinking": ""
+            },
+            {
+                "activity": "■ ステップ 1 — モデル応答（replay）\n    出力: ```json\n    {\"tool_calls\": [{\"name\": \"plan_local_results\", \"arguments\": {\"snapshot_id\": \"s\", \"operation\": \"move\", \"destination_dir\": \"<HOME>\\\\Documents\\\\Out\"}}]}\n    ```\n    → ツール呼び出し 1 件\n→ plan_local_results {\"destination_dir\":\"<HOME>\\\\Documents\\\\Out\",\"operation\":\"move\",\"snapshot_id\":\"s\"}\n← plan_local_results: items=12 · 実行可=12 スキップ=0 ブロック=0\n",
+                "answer": "**移動計画**を作成しました（対象: **12 件**・合計 **4 KB**）。\n- 12 ファイル（TXT 12）: `~\\Documents` → `~\\Documents\\Out`\n- OneDrive のフォルダです\n\n下のテーブルで内容をご確認のうえ、「**✓ 実行する**」ボタンを押してください。",
+                "choices": [
+                ],
+                "docCache": "",
+                "docName": "",
+                "docText": "",
+                "effort": "medium",
+                "error": "",
+                "info": "ローカル PC MCP · 計画作成完了",
+                "mode": "local",
+                "model": "test",
+                "nasEmptied": [
+                ],
+                "nasOpId": "loc2",
+                "nasOpSummary": "戻しました。",
+                "nasPlan": {
+                    "action": "move",
+                    "actionable_count": 12,
+                    "blocked_count": 0,
+                    "blocked_reasons": [
+                    ],
+                    "can_execute": true,
+                    "confirm_token": "never-shown",
+                    "destination_root": "<HOME>\\Documents\\Out",
+                    "items": [
+                        {
+                            "destination": "<HOME>\\Documents\\Out\\f00.txt",
+                            "is_folder": false,
+                            "kind": "file",
+                            "size_bytes": 2048,
+                            "source": "<HOME>\\Documents\\f00.txt",
+                            "status": "ok"
+                        },
+                        {
+                            "destination": "<HOME>\\Documents\\Out\\f01.txt",
+                            "is_folder": false,
+                            "kind": "file",
+                            "size_bytes": 2048,
+                            "source": "<HOME>\\Documents\\f01.txt",
+                            "status": "ok"
+                        },
+                        {
+                            "destination": "<HOME>\\Documents\\Out\\f02.txt",
+                            "is_folder": false,
+                            "kind": "file",
+                            "size_bytes": 2048,
+                            "source": "<HOME>\\Documents\\f02.txt",
+                            "status": "ok"
+                        },
+                        {
+                            "destination": "<HOME>\\Documents\\Out\\f03.txt",
+                            "is_folder": false,
+                            "kind": "file",
+                            "size_bytes": 2048,
+                            "source": "<HOME>\\Documents\\f03.txt",
+                            "status": "ok"
+                        },
+                        {
+                            "destination": "<HOME>\\Documents\\Out\\f04.txt",
+                            "is_folder": false,
+                            "kind": "file",
+                            "size_bytes": 2048,
+                            "source": "<HOME>\\Documents\\f04.txt",
+                            "status": "ok"
+                        },
+                        {
+                            "destination": "<HOME>\\Documents\\Out\\f05.txt",
+                            "is_folder": false,
+                            "kind": "file",
+                            "size_bytes": 2048,
+                            "source": "<HOME>\\Documents\\f05.txt",
+                            "status": "ok"
+                        },
+                        {
+                            "destination": "<HOME>\\Documents\\Out\\f06.txt",
+                            "is_folder": false,
+                            "kind": "file",
+                            "size_bytes": 2048,
+                            "source": "<HOME>\\Documents\\f06.txt",
+                            "status": "ok"
+                        },
+                        {
+                            "destination": "<HOME>\\Documents\\Out\\f07.txt",
+                            "is_folder": false,
+                            "kind": "file",
+                            "size_bytes": 2048,
+                            "source": "<HOME>\\Documents\\f07.txt",
+                            "status": "ok"
+                        },
+                        {
+                            "destination": "<HOME>\\Documents\\Out\\f08.txt",
+                            "is_folder": false,
+                            "kind": "file",
+                            "size_bytes": 2048,
+                            "source": "<HOME>\\Documents\\f08.txt",
+                            "status": "ok"
+                        },
+                        {
+                            "destination": "<HOME>\\Documents\\Out\\f09.txt",
+                            "is_folder": false,
+                            "kind": "file",
+                            "size_bytes": 2048,
+                            "source": "<HOME>\\Documents\\f09.txt",
+                            "status": "ok"
+                        },
+                        {
+                            "destination": "<HOME>\\Documents\\Out\\f10.txt",
+                            "is_folder": false,
+                            "kind": "file",
+                            "size_bytes": 2048,
+                            "source": "<HOME>\\Documents\\f10.txt",
+                            "status": "ok"
+                        },
+                        {
+                            "destination": "<HOME>\\Documents\\Out\\f11.txt",
+                            "is_folder": false,
+                            "kind": "file",
+                            "size_bytes": 2048,
+                            "source": "<HOME>\\Documents\\f11.txt",
+                            "status": "ok"
+                        }
+                    ],
+                    "operation_type": "move",
+                    "plan_id": "b1",
+                    "skipped_count": 0,
+                    "source_breakdown": {
+                        "<HOME>\\Documents": 12
+                    },
+                    "total_files": 12,
+                    "total_planned_items": 12,
+                    "total_size_display": "4 KB",
+                    "warnings": [
+                        "OneDrive のフォルダです"
+                    ]
+                },
+                "nasPlanState": "undone",
+                "nasRefsState": "",
+                "nasResults": {
+                },
+                "nasSwept": false,
+                "provider": "claude",
+                "question": "たくさん移動",
+                "retryArgs": {
+                },
+                "sources": "使用したローカルPCツール: 一括移動／コピー計画作成",
+                "state": "done",
+                "thinking": ""
+            },
+            {
+                "activity": "■ ステップ 1 — モデル応答（replay）\n    出力: Out フォルダです。\n",
+                "answer": "Out フォルダです。",
+                "choices": [
+                ],
+                "docCache": "",
+                "docName": "",
+                "docText": "",
+                "effort": "medium",
+                "error": "",
+                "info": "replay",
+                "mode": "local",
+                "model": "test",
+                "nasEmptied": [
+                ],
+                "nasOpId": "",
+                "nasOpSummary": "",
+                "nasPlan": {
+                },
+                "nasPlanState": "",
+                "nasRefsState": "",
+                "nasResults": {
+                },
+                "nasSwept": false,
+                "provider": "claude",
+                "question": "移動した物はどこ",
+                "retryArgs": {
+                },
+                "sources": "",
+                "state": "done",
+                "thinking": ""
+            },
+            {
+                "activity": "■ ステップ 1 — モデル応答（replay）\n    出力: ```json\n    {\"tool_calls\": [{\"name\": \"plan_move\", \"arguments\": {\"sources\": [\"<HOME>\\\\Documents\\\\two.txt\"], \"destination_dir\": \"<HOME>\\\\Documents\\\\Out\"}}]}\n    ```\n    → ツール呼び出し 1 件\n→ plan_move {\"destination_dir\":\"<HOME>\\\\Documents\\\\Out\",\"sources\":[\"<HOME>\\\\Documents\\\\two.txt\"]}\n← plan_move: items=1 · 実行可=1 スキップ=0 ブロック=0\n",
+                "answer": "**移動計画**を作成しました（対象: **1 件**・合計 **4 KB**）。\n- 1 ファイル（TXT 1）: `~\\Documents` → `~\\Documents\\Out`\n\n下のテーブルで内容をご確認のうえ、「**✓ 実行する**」ボタンを押してください。",
+                "choices": [
+                ],
+                "docCache": "",
+                "docName": "",
+                "docText": "",
+                "effort": "medium",
+                "error": "",
+                "info": "ローカル PC MCP · 計画作成完了",
+                "mode": "local",
+                "model": "test",
+                "nasEmptied": [
+                ],
+                "nasOpId": "",
+                "nasOpSummary": "cancelled",
+                "nasPlan": {
+                    "action": "move",
+                    "actionable_count": 1,
+                    "blocked_count": 0,
+                    "blocked_reasons": [
+                    ],
+                    "can_execute": true,
+                    "confirm_token": "never-shown",
+                    "destination_root": "<HOME>\\Documents\\Out",
+                    "items": [
+                        {
+                            "destination": "<HOME>\\Documents\\Out\\two.txt",
+                            "is_folder": false,
+                            "kind": "file",
+                            "size_bytes": 2048,
+                            "source": "<HOME>\\Documents\\two.txt",
+                            "status": "ok"
+                        }
+                    ],
+                    "operation_type": "move",
+                    "plan_id": "a6",
+                    "skipped_count": 0,
+                    "source_breakdown": {
+                        "<HOME>\\Documents": 1
+                    },
+                    "total_files": 1,
+                    "total_planned_items": 1,
+                    "total_size_display": "4 KB",
+                    "warnings": [
+                    ]
+                },
+                "nasPlanState": "error",
+                "nasRefsState": "",
+                "nasResults": {
+                },
+                "nasSwept": false,
+                "provider": "claude",
+                "question": "もう一度",
+                "retryArgs": {
+                },
+                "sources": "使用したローカルPCツール: 移動計画作成",
+                "state": "done",
+                "thinking": ""
+            },
+            {
+                "activity": "■ ステップ 1 — モデル応答（replay）\n    出力: ```json\n    {\"tool_calls\": [{\"name\": \"plan_move\", \"arguments\": {\"sources\": [\"x\"], \"destination_dir\": \"<HOME>\\\\Documents\\\\Out\"}}]}\n    ```\n    → ツール呼び出し 1 件\n→ plan_move {\"destination_dir\":\"<HOME>\\\\Documents\\\\Out\",\"sources\":[\"x\"]}\n✖ plan_move 失敗: 見つかりません\n■ ステップ 2 — モデル応答（replay）\n    出力: できませんでした。\n",
+                "answer": "できませんでした。",
+                "choices": [
+                ],
+                "docCache": "",
+                "docName": "",
+                "docText": "",
+                "effort": "medium",
+                "error": "",
+                "info": "replay",
+                "mode": "local",
+                "model": "test",
+                "nasEmptied": [
+                ],
+                "nasOpId": "",
+                "nasOpSummary": "",
+                "nasPlan": {
+                },
+                "nasPlanState": "",
+                "nasRefsState": "",
+                "nasResults": {
+                },
+                "nasSwept": false,
+                "provider": "claude",
+                "question": "計画エラー",
+                "retryArgs": {
+                },
+                "sources": "使用したローカルPCツール: 移動計画作成",
+                "state": "done",
+                "thinking": ""
+            },
+            {
+                "activity": "",
+                "answer": "**ごみ箱へ移動する計画**はこのままでは実行できません。下のテーブルでブロック／スキップされた項目をご確認ください。\n- 使用中\n**次にできること:**\n- 保存先を変えるか、対象のフォルダや種類を絞ってください。",
+                "choices": [
+                ],
+                "docCache": "",
+                "docName": "",
+                "docText": "",
+                "effort": "medium",
+                "error": "",
+                "info": "",
+                "mode": "local",
+                "model": "test",
+                "nasEmptied": [
+                ],
+                "nasOpId": "",
+                "nasOpSummary": "",
+                "nasPlan": {
+                    "action": "recycle",
+                    "actionable_count": 0,
+                    "all_items": [
+                        {
+                            "d": "",
+                            "i": 0,
+                            "s": "<HOME>\\Documents\\one.txt",
+                            "st": "blocked",
+                            "sz": 2048
+                        }
+                    ],
+                    "blocked_count": 1,
+                    "blocked_reasons": [
+                    ],
+                    "can_execute": false,
+                    "confirm_token": "never-shown",
+                    "destination_root": "",
+                    "items": [
+                        {
+                            "reason": "使用中",
+                            "source": "<HOME>\\Documents\\one.txt",
+                            "status": "blocked"
+                        }
+                    ],
+                    "operation_type": "recycle",
+                    "plan_id": "a7",
+                    "skipped_count": 0,
+                    "source_breakdown": {
+                        "<HOME>\\Documents": 1
+                    },
+                    "total_files": 0,
+                    "total_planned_items": 1,
+                    "total_size_display": "4 KB",
+                    "warnings": [
+                    ]
+                },
+                "nasPlanState": "pending",
+                "nasRefsState": "",
+                "nasResults": {
+                    "loading": false
+                },
+                "nasSwept": false,
+                "provider": "claude",
+                "question": "（選択操作）2 件をごみ箱へ移動する計画",
+                "retryArgs": {
+                },
+                "sources": "",
+                "state": "done",
+                "thinking": ""
+            },
+            {
+                "activity": "",
+                "answer": "計画を作成できませんでした: 内容が違います",
+                "choices": [
+                ],
+                "docCache": "",
+                "docName": "",
+                "docText": "",
+                "effort": "medium",
+                "error": "",
+                "info": "",
+                "mode": "local",
+                "model": "test",
+                "nasEmptied": [
+                ],
+                "nasOpId": "",
+                "nasOpSummary": "",
+                "nasPlan": {
+                },
+                "nasPlanState": "",
+                "nasRefsState": "",
+                "nasResults": {
+                    "loading": false
+                },
+                "nasSwept": false,
+                "provider": "claude",
+                "question": "（重複）コピー 1 件をごみ箱へ移動する計画",
+                "retryArgs": {
+                },
+                "sources": "",
+                "state": "done",
+                "thinking": ""
+            },
+            {
+                "activity": "",
+                "answer": "計画の作成を中止しました。ファイルは変更されていません。",
+                "choices": [
+                ],
+                "docCache": "",
+                "docName": "",
+                "docText": "",
+                "effort": "medium",
+                "error": "",
+                "info": "",
+                "mode": "local",
+                "model": "test",
+                "nasEmptied": [
+                ],
+                "nasOpId": "",
+                "nasOpSummary": "",
+                "nasPlan": {
+                },
+                "nasPlanState": "",
+                "nasRefsState": "",
+                "nasResults": {
+                    "loading": false
+                },
+                "nasSwept": false,
+                "provider": "claude",
+                "question": "（選択操作）1 件をごみ箱へ移動する計画",
+                "retryArgs": {
+                },
+                "sources": "",
+                "state": "done",
+                "thinking": ""
+            }
+        ]
+    },
+    "events": [
+        {
+            "step": "Documents を整理"
+        },
+        {
+            "send": {
+                "messages": 1,
+                "new": [
+                    {
+                        "role": "user",
+                        "text": "Documents を整理"
+                    }
+                ],
+                "provider": "claude",
+                "purpose": "ローカルPC操作",
+                "turn": 1
+            }
+        },
+        {
+            "args": {
+                "path": "<HOME>\\Documents"
+            },
+            "call": "list_folder",
+            "kind": "chat",
+            "turn": 1
+        },
+        {
+            "send": {
+                "messages": 3,
+                "new": [
+                    {
+                        "role": "assistant",
+                        "text": "```json\n{\"tool_calls\": [{\"name\": \"list_folder\", \"arguments\": {\"path\": \"<HOME>\\\\Documents\"}}]}\n```"
+                    },
+                    {
+                        "role": "user",
+                        "text": "<tool_results>\n[{\"ok\":true,\"result\":{\"folder\":\"<HOME>\\\\Documents\",\"items\":[{\"created\":\"2025-01-02 03:04\",\"index\":1,\"is_folder\":false,\"modified\":\"2025-05-06 07:08\",\"name\":\"one.txt\",\"path\":\"<HOME>\\\\Documents\\\\one.txt\",\"size_bytes\":2048,\"type\":\"TXT\"},{\"created\":\"2025-01-02 03:04\",\"index\":2,\"is_folder\":false,\"modified\":\"2025-05-06 07:08\",\"name\":\"two.txt\",\"path\":\"<HOME>\\\\Documents\\\\two.txt\",\"size_bytes\":2048,\"type\":\"TXT\"},{\"created\":\"2025-01-02 03:04\",\"index\":3,\"is_folder\":false,\"modified\":\"2025-05-06 07:08\",\"name\":\"three.txt\",\"path\":\"<HOME>\\\\Documents\\\\three.txt\",\"size_bytes\":2048,\"type\":\"TXT\"},{\"created\":\"2025-01-02 03:04\",\"index\":4,\"is_folder\":true,\"modified\":\"2025-05-06 07:08\",\"name\":\"Sub\",\"path\":\"<HOME>\\\\Documents\\\\Sub\",\"size_bytes\":2048,\"type\":\"\"}],\"total_count\":4},\"tool\":\"list_folder\"}]\n</tool_results>\nReview the results above. If needed, make further tool calls (a ```json block); otherwise, if done or a plan was created, reply to the user clearly WITHOUT a JSON block, in the same language the user wrote in (English request → English answer, 日本語の依頼 → 日本語で回答)."
+                    }
+                ],
+                "provider": "claude",
+                "purpose": "ローカルPC操作",
+                "turn": 1
+            }
+        },
+        {
+            "args": {
+                "destination_dir": "<HOME>\\Documents\\Out",
+                "sources": [
+                    "<HOME>\\Documents\\one.txt"
+                ]
+            },
+            "call": "plan_move",
+            "kind": "chat",
+            "turn": 1
+        },
+        {
+            "step": "execute"
+        },
+        {
+            "args": {
+                "confirm_token": "test",
+                "plan_id": "a1"
+            },
+            "call": "execute_plan",
+            "kind": "execute",
+            "turn": 1
+        },
+        {
+            "step": "refs"
+        },
+        {
+            "box": "参照の更新",
+            "text": "移動前のパスを参照しているファイル・ショートカット・設定を、新しいパスに書き換えますか？\n\n・書き換える前に、それぞれのバックアップを取ります。\n・「元に戻す」を押すと、移動と一緒に参照も元に戻ります（その後に編集されたものは戻しません）。\n・Python の venv は書き換えできないため、作り直しが必要です。"
+        },
+        {
+            "args": {
+                "confirm_token": "f10f1d782b4af90cf97f3eff36069ac5",
+                "op_id": "loc1"
+            },
+            "call": "update_references",
+            "kind": "refs",
+            "turn": 1
+        },
+        {
+            "step": "sweep"
+        },
+        {
+            "args": {
+                "empty_folders_only": true,
+                "targets": [
+                    "<HOME>\\Documents\\空1",
+                    "<HOME>\\Documents\\空2"
+                ]
+            },
+            "call": "plan_recycle",
+            "kind": "plan",
+            "turn": 2
+        },
+        {
+            "step": "cancel_plan"
+        },
+        {
+            "step": "undo"
+        },
+        {
+            "box": "元に戻す確認",
+            "text": "このローカルPC操作を元に戻しますか？\n（移動・名前変更は元へ戻し、未編集のコピーはごみ箱へ移動します）"
+        },
+        {
+            "args": {
+                "confirm_token": "949a84bf19e554656eba0d01cffaaa99",
+                "op_id": "loc1"
+            },
+            "call": "undo_operation",
+            "kind": "undo",
+            "turn": 1
+        },
+        {
+            "box": "大容量コピーの元に戻す確認",
+            "text": "大容量コピー\n\n原本と一致確認済みのコピーファイルのみ完全削除して元に戻しますか？"
+        },
+        {
+            "args": {
+                "confirm_permanent_copy_undo": true,
+                "confirm_token": "949a84bf19e554656eba0d01cffaaa99",
+                "op_id": "loc1"
+            },
+            "call": "undo_operation",
+            "kind": "undo",
+            "turn": 1
+        },
+        {
+            "step": "消して"
+        },
+        {
+            "send": {
+                "messages": 5,
+                "new": [
+                    {
+                        "role": "user",
+                        "text": "Documents を整理"
+                    },
+                    {
+                        "role": "assistant",
+                        "text": "(The app showed a plan card returned by a plan_* tool call: action=move, items=1, state=undone, op=loc1, destination_root=<HOME>\\Documents\\Out, result=戻しました。 🔗 参照も戻しました; paths: <HOME>\\Documents\\one.txt -> <HOME>\\Documents\\Out\\one.txt)"
+                    },
+                    {
+                        "role": "user",
+                        "text": "（自動提案）移動で空になったフォルダ 2 件をごみ箱へ"
+                    },
+                    {
+                        "role": "assistant",
+                        "text": "(The app showed a plan card returned by a plan_* tool call: action=recycle, items=1, state=cancelled)"
+                    },
+                    {
+                        "role": "user",
+                        "text": "[App context from previous turns (reference data, not part of any reply)]\n<session_operations> (file operations already executed in this chat; state=done means the files ARE at the new paths)\n- action=move, items=1, state=undone, op=loc1, destination_root=<HOME>\\Documents\\Out, result=戻しました。 🔗 参照も戻しました; paths: <HOME>\\Documents\\one.txt -> <HOME>\\Documents\\Out\\one.txt\n</session_operations>\n[Result table shown / 現在表示中の検索結果テーブル（個別指定時は source_indices で番号指定可）]\n#1 one.txt (TXT, 2025-05-06)\n#2 two.txt (TXT, 2025-05-06)\n#3 three.txt (TXT, 2025-05-06)\n#4 Sub (, 2025-05-06)\n\n消して"
+                    }
+                ],
+                "provider": "claude",
+                "purpose": "ローカルPC操作",
+                "turn": 3
+            }
+        },
+        {
+            "args": {
+                "targets": [
+                    "C:\\Windows"
+                ]
+            },
+            "call": "plan_recycle",
+            "kind": "chat",
+            "turn": 3
+        },
+        {
+            "send": {
+                "messages": 7,
+                "new": [
+                    {
+                        "role": "assistant",
+                        "text": "```json\n{\"tool_calls\": [{\"name\": \"plan_recycle\", \"arguments\": {\"targets\": [\"C:\\\\Windows\"]}}]}\n```"
+                    },
+                    {
+                        "role": "user",
+                        "text": "<tool_results>\n[{\"ok\":true,\"result\":{\"action\":\"recycle\",\"actionable_count\":0,\"blocked_count\":1,\"blocked_reasons\":[\"システムフォルダです\"],\"can_execute\":false,\"destination_root\":\"\",\"items\":[{\"reason\":\"保護されています\",\"source\":\"C:\\\\Windows\",\"status\":\"blocked\"}],\"operation_type\":\"recycle\",\"plan_id\":\"a3\",\"skipped_count\":0,\"source_breakdown\":{\"<HOME>\\\\Documents\":1},\"total_files\":0,\"total_planned_items\":1,\"total_size_display\":\"4 KB\",\"warnings\":[]},\"tool\":\"plan_recycle\"}]\n</tool_results>\nReview the results above. If needed, make further tool calls (a ```json block); otherwise, if done or a plan was created, reply to the user clearly WITHOUT a JSON block, in the same language the user wrote in (English request → English answer, 日本語の依頼 → 日本語で回答)."
+                    }
+                ],
+                "provider": "claude",
+                "purpose": "ローカルPC操作",
+                "turn": 3
+            }
+        },
+        {
+            "args": {
+                "targets": [
+                    "C:\\Windows"
+                ]
+            },
+            "call": "plan_recycle",
+            "kind": "chat",
+            "turn": 3
+        },
+        {
+            "step": "もうある物をコピー"
+        },
+        {
+            "send": {
+                "messages": 5,
+                "new": [
+                    {
+                        "role": "user",
+                        "text": "（自動提案）移動で空になったフォルダ 2 件をごみ箱へ"
+                    },
+                    {
+                        "role": "assistant",
+                        "text": "(The app showed a plan card returned by a plan_* tool call: action=recycle, items=1, state=cancelled)"
+                    },
+                    {
+                        "role": "user",
+                        "text": "消して"
+                    },
+                    {
+                        "role": "assistant",
+                        "text": "(The app showed a plan card returned by a plan_* tool call: action=recycle, items=1, state=pending)"
+                    },
+                    {
+                        "role": "user",
+                        "text": "[App context from previous turns (reference data, not part of any reply)]\n<session_operations> (file operations already executed in this chat; state=done means the files ARE at the new paths)\n- action=move, items=1, state=undone, op=loc1, destination_root=<HOME>\\Documents\\Out, result=戻しました。 🔗 参照も戻しました; paths: <HOME>\\Documents\\one.txt -> <HOME>\\Documents\\Out\\one.txt\n</session_operations>\n<earlier_requests> (what the user wrote before in this chat, oldest first; use what still belongs to the current request)\n- Documents を整理\n</earlier_requests>\n\nもうある物をコピー"
+                    }
+                ],
+                "provider": "claude",
+                "purpose": "ローカルPC操作",
+                "turn": 4
+            }
+        },
+        {
+            "args": {
+                "destination_dir": "<HOME>\\Documents\\Out",
+                "sources": [
+                    "<HOME>\\Documents\\one.txt"
+                ]
+            },
+            "call": "plan_copy",
+            "kind": "chat",
+            "turn": 4
+        },
+        {
+            "send": {
+                "messages": 7,
+                "new": [
+                    {
+                        "role": "assistant",
+                        "text": "```json\n{\"tool_calls\": [{\"name\": \"plan_copy\", \"arguments\": {\"sources\": [\"<HOME>\\\\Documents\\\\one.txt\"], \"destination_dir\": \"<HOME>\\\\Documents\\\\Out\"}}]}\n```"
+                    },
+                    {
+                        "role": "user",
+                        "text": "<tool_results>\n[{\"ok\":true,\"result\":{\"action\":\"copy\",\"actionable_count\":0,\"blocked_count\":0,\"blocked_reasons\":[],\"can_execute\":false,\"destination_root\":\"<HOME>\\\\Documents\\\\Out\",\"items\":[{\"reason\":\"同じファイルがあります\",\"source\":\"<HOME>\\\\Documents\\\\one.txt\",\"status\":\"skip\"}],\"operation_type\":\"copy\",\"plan_id\":\"a4\",\"skipped_count\":1,\"source_breakdown\":{\"<HOME>\\\\Documents\":1},\"total_files\":0,\"total_planned_items\":1,\"total_size_display\":\"4 KB\",\"warnings\":[]},\"tool\":\"plan_copy\"}]\n</tool_results>\nReview the results above. If needed, make further tool calls (a ```json block); otherwise, if done or a plan was created, reply to the user clearly WITHOUT a JSON block, in the same language the user wrote in (English request → English answer, 日本語の依頼 → 日本語で回答)."
+                    }
+                ],
+                "provider": "claude",
+                "purpose": "ローカルPC操作",
+                "turn": 4
+            }
+        },
+        {
+            "args": {
+                "destination_dir": "<HOME>\\Documents\\Out",
+                "sources": [
+                    "<HOME>\\Documents\\one.txt"
+                ]
+            },
+            "call": "plan_copy",
+            "kind": "chat",
+            "turn": 4
+        },
+        {
+            "step": "空の計画"
+        },
+        {
+            "send": {
+                "messages": 5,
+                "new": [
+                    {
+                        "role": "user",
+                        "text": "消して"
+                    },
+                    {
+                        "role": "assistant",
+                        "text": "(The app showed a plan card returned by a plan_* tool call: action=recycle, items=1, state=pending)"
+                    },
+                    {
+                        "role": "user",
+                        "text": "もうある物をコピー"
+                    },
+                    {
+                        "role": "assistant",
+                        "text": "(The app showed a plan card returned by a plan_* tool call: action=copy, items=1, state=pending, destination_root=<HOME>\\Documents\\Out)"
+                    },
+                    {
+                        "role": "user",
+                        "text": "[App context from previous turns (reference data, not part of any reply)]\n<session_operations> (file operations already executed in this chat; state=done means the files ARE at the new paths)\n- action=move, items=1, state=undone, op=loc1, destination_root=<HOME>\\Documents\\Out, result=戻しました。 🔗 参照も戻しました; paths: <HOME>\\Documents\\one.txt -> <HOME>\\Documents\\Out\\one.txt\n</session_operations>\n<earlier_requests> (what the user wrote before in this chat, oldest first; use what still belongs to the current request)\n- Documents を整理\n- （自動提案）移動で空になったフォルダ 2 件をごみ箱へ\n</earlier_requests>\n\n空の計画"
+                    }
+                ],
+                "provider": "claude",
+                "purpose": "ローカルPC操作",
+                "turn": 5
+            }
+        },
+        {
+            "args": {
+                "new_name": "x",
+                "path": "<HOME>\\Documents\\none"
+            },
+            "call": "plan_rename",
+            "kind": "chat",
+            "turn": 5
+        },
+        {
+            "send": {
+                "messages": 7,
+                "new": [
+                    {
+                        "role": "assistant",
+                        "text": "```json\n{\"tool_calls\": [{\"name\": \"plan_rename\", \"arguments\": {\"path\": \"<HOME>\\\\Documents\\\\none\", \"new_name\": \"x\"}}]}\n```"
+                    },
+                    {
+                        "role": "user",
+                        "text": "<tool_results>\n[{\"ok\":true,\"result\":{\"action\":\"rename\",\"actionable_count\":0,\"blocked_count\":0,\"blocked_reasons\":[],\"can_execute\":false,\"destination_root\":\"\",\"items\":[],\"operation_type\":\"rename\",\"plan_id\":\"a5\",\"skipped_count\":0,\"source_breakdown\":{\"<HOME>\\\\Documents\":0},\"total_files\":0,\"total_planned_items\":0,\"total_size_display\":\"4 KB\",\"warnings\":[]},\"tool\":\"plan_rename\"}]\n</tool_results>\nReview the results above. If needed, make further tool calls (a ```json block); otherwise, if done or a plan was created, reply to the user clearly WITHOUT a JSON block, in the same language the user wrote in (English request → English answer, 日本語の依頼 → 日本語で回答)."
+                    }
+                ],
+                "provider": "claude",
+                "purpose": "ローカルPC操作",
+                "turn": 5
+            }
+        },
+        {
+            "step": "たくさん移動"
+        },
+        {
+            "send": {
+                "messages": 5,
+                "new": [
+                    {
+                        "role": "user",
+                        "text": "もうある物をコピー"
+                    },
+                    {
+                        "role": "assistant",
+                        "text": "(The app showed a plan card returned by a plan_* tool call: action=copy, items=1, state=pending, destination_root=<HOME>\\Documents\\Out)"
+                    },
+                    {
+                        "role": "user",
+                        "text": "空の計画"
+                    },
+                    {
+                        "role": "assistant",
+                        "text": "見つかりませんでした。別の名前で試してください。"
+                    },
+                    {
+                        "role": "user",
+                        "text": "[App context from previous turns (reference data, not part of any reply)]\n<session_operations> (file operations already executed in this chat; state=done means the files ARE at the new paths)\n- action=move, items=1, state=undone, op=loc1, destination_root=<HOME>\\Documents\\Out, result=戻しました。 🔗 参照も戻しました; paths: <HOME>\\Documents\\one.txt -> <HOME>\\Documents\\Out\\one.txt\n</session_operations>\n<earlier_requests> (what the user wrote before in this chat, oldest first; use what still belongs to the current request)\n- Documents を整理\n- （自動提案）移動で空になったフォルダ 2 件をごみ箱へ\n- 消して\n</earlier_requests>\n\nたくさん移動"
+                    }
+                ],
+                "provider": "claude",
+                "purpose": "ローカルPC操作",
+                "turn": 6
+            }
+        },
+        {
+            "args": {
+                "destination_dir": "<HOME>\\Documents\\Out",
+                "operation": "move",
+                "snapshot_id": "s"
+            },
+            "call": "plan_local_results",
+            "kind": "chat",
+            "turn": 6
+        },
+        {
+            "step": "execute"
+        },
+        {
+            "args": {
+                "confirm_token": "test",
+                "plan_id": "b1"
+            },
+            "call": "execute_plan",
+            "kind": "execute",
+            "turn": 6
+        },
+        {
+            "step": "undo"
+        },
+        {
+            "box": "元に戻す確認",
+            "text": "このローカルPC操作を元に戻しますか？\n（移動・名前変更は元へ戻し、未編集のコピーはごみ箱へ移動します）"
+        },
+        {
+            "args": {
+                "confirm_token": "f90431b8f0528e02cce143991b64559b",
+                "op_id": "loc2"
+            },
+            "call": "undo_operation",
+            "kind": "undo",
+            "turn": 6
+        },
+        {
+            "box": "元に戻すエラー",
+            "text": "サーバーエラー"
+        },
+        {
+            "step": "移動した物はどこ"
+        },
+        {
+            "send": {
+                "messages": 5,
+                "new": [
+                    {
+                        "role": "user",
+                        "text": "空の計画"
+                    },
+                    {
+                        "role": "assistant",
+                        "text": "見つかりませんでした。別の名前で試してください。"
+                    },
+                    {
+                        "role": "user",
+                        "text": "たくさん移動"
+                    },
+                    {
+                        "role": "assistant",
+                        "text": "(The app showed a plan card returned by a plan_* tool call: action=move, items=12, state=error, op=loc2, destination_root=<HOME>\\Documents\\Out, result=一部失敗 • f1.txt: 使用中 (×2) • f3.txt: 権限なし; paths: <HOME>\\Documents\\f00.txt -> <HOME>\\Documents\\Out\\f00.txt | <HOME>\\Documents\\f01.txt -> <HOME>\\Documents\\Out\\f01.txt | <HOME>\\Documents\\f02.txt -> <HOME>\\Documents\\Out\\f02.txt | <HOME>\\Documents\\f03.txt -> <HOME>\\Documents\\Out\\f03.txt | <HOME>\\Documents\\f04.txt -> <HOME>\\Documents\\Out\\f04.txt | <HOME>\\Documents\\f05.txt -> <HOME>\\Documents\\Out\\f05.txt | <HOME>\\Documents\\f06.txt -> <HOME>\\Documents\\Out\\f06.txt | <HOME>\\Documents\\f07.txt -> <HOME>\\Documents\\Out\\f07.txt | <HOME>\\Documents\\f08.txt -> <HOME>\\Documents\\Out\\f08.txt | <HOME>\\Documents\\f09.txt -> <HOME>\\Documents\\Out\\f09.txt | <HOME>\\Documents\\f10.txt -> <HOME>\\Documents\\Out\\f10.txt | <HOME>\\Documents\\f11.txt -> <HOME>\\Documents\\Out\\f11.txt)"
+                    },
+                    {
+                        "role": "user",
+                        "text": "[App context from previous turns (reference data, not part of any reply)]\n<session_operations> (file operations already executed in this chat; state=done means the files ARE at the new paths)\n- action=move, items=1, state=undone, op=loc1, destination_root=<HOME>\\Documents\\Out, result=戻しました。 🔗 参照も戻しました; paths: <HOME>\\Documents\\one.txt -> <HOME>\\Documents\\Out\\one.txt\n- action=move, items=12, state=error, op=loc2, destination_root=<HOME>\\Documents\\Out, result=一部失敗 • f1.txt: 使用中 (×2) • f3.txt: 権限なし; paths: <HOME>\\Documents\\f00.txt -> <HOME>\\Documents\\Out\\f00.txt | <HOME>\\Documents\\f01.txt -> <HOME>\\Documents\\Out\\f01.txt | <HOME>\\Documents\\f02.txt -> <HOME>\\Documents\\Out\\f02.txt | <HOME>\\Documents\\f03.txt -> <HOME>\\Documents\\Out\\f03.txt | <HOME>\\Documents\\f04.txt -> <HOME>\\Documents\\Out\\f04.txt | <HOME>\\Documents\\f05.txt -> <HOME>\\Documents\\Out\\f05.txt | <HOME>\\Documents\\f06.txt -> <HOME>\\Documents\\Out\\f06.txt | <HOME>\\Documents\\f07.txt -> <HOME>\\Documents\\Out\\f07.txt | (+4 more)\n</session_operations>\n<earlier_requests> (what the user wrote before in this chat, oldest first; use what still belongs to the current request)\n- Documents を整理\n- （自動提案）移動で空になったフォルダ 2 件をごみ箱へ\n- 消して\n- もうある物をコピー\n</earlier_requests>\n\n移動した物はどこ"
+                    }
+                ],
+                "provider": "claude",
+                "purpose": "ローカルPC操作",
+                "turn": 7
+            }
+        },
+        {
+            "step": "もう一度"
+        },
+        {
+            "send": {
+                "messages": 5,
+                "new": [
+                    {
+                        "role": "user",
+                        "text": "たくさん移動"
+                    },
+                    {
+                        "role": "assistant",
+                        "text": "(The app showed a plan card returned by a plan_* tool call: action=move, items=12, state=error, op=loc2, destination_root=<HOME>\\Documents\\Out, result=一部失敗 • f1.txt: 使用中 (×2) • f3.txt: 権限なし; paths: <HOME>\\Documents\\f00.txt -> <HOME>\\Documents\\Out\\f00.txt | <HOME>\\Documents\\f01.txt -> <HOME>\\Documents\\Out\\f01.txt | <HOME>\\Documents\\f02.txt -> <HOME>\\Documents\\Out\\f02.txt | <HOME>\\Documents\\f03.txt -> <HOME>\\Documents\\Out\\f03.txt | <HOME>\\Documents\\f04.txt -> <HOME>\\Documents\\Out\\f04.txt | <HOME>\\Documents\\f05.txt -> <HOME>\\Documents\\Out\\f05.txt | <HOME>\\Documents\\f06.txt -> <HOME>\\Documents\\Out\\f06.txt | <HOME>\\Documents\\f07.txt -> <HOME>\\Documents\\Out\\f07.txt | <HOME>\\Documents\\f08.txt -> <HOME>\\Documents\\Out\\f08.txt | <HOME>\\Documents\\f09.txt -> <HOME>\\Documents\\Out\\f09.txt | <HOME>\\Documents\\f10.txt -> <HOME>\\Documents\\Out\\f10.txt | <HOME>\\Documents\\f11.txt -> <HOME>\\Documents\\Out\\f11.txt)"
+                    },
+                    {
+                        "role": "user",
+                        "text": "移動した物はどこ"
+                    },
+                    {
+                        "role": "assistant",
+                        "text": "Out フォルダです。"
+                    },
+                    {
+                        "role": "user",
+                        "text": "[App context from previous turns (reference data, not part of any reply)]\n<session_operations> (file operations already executed in this chat; state=done means the files ARE at the new paths)\n- action=move, items=1, state=undone, op=loc1, destination_root=<HOME>\\Documents\\Out, result=戻しました。 🔗 参照も戻しました; paths: <HOME>\\Documents\\one.txt -> <HOME>\\Documents\\Out\\one.txt\n- action=move, items=12, state=error, op=loc2, destination_root=<HOME>\\Documents\\Out, result=一部失敗 • f1.txt: 使用中 (×2) • f3.txt: 権限なし; paths: <HOME>\\Documents\\f00.txt -> <HOME>\\Documents\\Out\\f00.txt | <HOME>\\Documents\\f01.txt -> <HOME>\\Documents\\Out\\f01.txt | <HOME>\\Documents\\f02.txt -> <HOME>\\Documents\\Out\\f02.txt | <HOME>\\Documents\\f03.txt -> <HOME>\\Documents\\Out\\f03.txt | <HOME>\\Documents\\f04.txt -> <HOME>\\Documents\\Out\\f04.txt | <HOME>\\Documents\\f05.txt -> <HOME>\\Documents\\Out\\f05.txt | <HOME>\\Documents\\f06.txt -> <HOME>\\Documents\\Out\\f06.txt | <HOME>\\Documents\\f07.txt -> <HOME>\\Documents\\Out\\f07.txt | (+4 more)\n</session_operations>\n<earlier_requests> (what the user wrote before in this chat, oldest first; use what still belongs to the current request)\n- Documents を整理\n- （自動提案）移動で空になったフォルダ 2 件をごみ箱へ\n- 消して\n- もうある物をコピー\n- 空の計画\n</earlier_requests>\n\nもう一度"
+                    }
+                ],
+                "provider": "claude",
+                "purpose": "ローカルPC操作",
+                "turn": 8
+            }
+        },
+        {
+            "args": {
+                "destination_dir": "<HOME>\\Documents\\Out",
+                "sources": [
+                    "<HOME>\\Documents\\two.txt"
+                ]
+            },
+            "call": "plan_move",
+            "kind": "chat",
+            "turn": 8
+        },
+        {
+            "step": "execute"
+        },
+        {
+            "args": {
+                "confirm_token": "test",
+                "plan_id": "a6"
+            },
+            "call": "execute_plan",
+            "kind": "execute",
+            "turn": 8
+        },
+        {
+            "step": "stop"
+        },
+        {
+            "cancel": "execute",
+            "turn": 8
+        },
+        {
+            "step": "計画エラー"
+        },
+        {
+            "send": {
+                "messages": 5,
+                "new": [
+                    {
+                        "role": "user",
+                        "text": "移動した物はどこ"
+                    },
+                    {
+                        "role": "assistant",
+                        "text": "Out フォルダです。"
+                    },
+                    {
+                        "role": "user",
+                        "text": "もう一度"
+                    },
+                    {
+                        "role": "assistant",
+                        "text": "(The app showed a plan card returned by a plan_* tool call: action=move, items=1, state=error, destination_root=<HOME>\\Documents\\Out, result=cancelled; paths: <HOME>\\Documents\\two.txt -> <HOME>\\Documents\\Out\\two.txt)"
+                    },
+                    {
+                        "role": "user",
+                        "text": "[App context from previous turns (reference data, not part of any reply)]\n<session_operations> (file operations already executed in this chat; state=done means the files ARE at the new paths)\n- action=move, items=1, state=undone, op=loc1, destination_root=<HOME>\\Documents\\Out, result=戻しました。 🔗 参照も戻しました; paths: <HOME>\\Documents\\one.txt -> <HOME>\\Documents\\Out\\one.txt\n- action=move, items=12, state=error, op=loc2, destination_root=<HOME>\\Documents\\Out, result=一部失敗 • f1.txt: 使用中 (×2) • f3.txt: 権限なし; paths: <HOME>\\Documents\\f00.txt -> <HOME>\\Documents\\Out\\f00.txt | <HOME>\\Documents\\f01.txt -> <HOME>\\Documents\\Out\\f01.txt | <HOME>\\Documents\\f02.txt -> <HOME>\\Documents\\Out\\f02.txt | <HOME>\\Documents\\f03.txt -> <HOME>\\Documents\\Out\\f03.txt | <HOME>\\Documents\\f04.txt -> <HOME>\\Documents\\Out\\f04.txt | <HOME>\\Documents\\f05.txt -> <HOME>\\Documents\\Out\\f05.txt | <HOME>\\Documents\\f06.txt -> <HOME>\\Documents\\Out\\f06.txt | <HOME>\\Documents\\f07.txt -> <HOME>\\Documents\\Out\\f07.txt | (+4 more)\n</session_operations>\n<earlier_requests> (what the user wrote before in this chat, oldest first; use what still belongs to the current request)\n- Documents を整理\n- （自動提案）移動で空になったフォルダ 2 件をごみ箱へ\n- 消して\n- もうある物をコピー\n- 空の計画\n- たくさん移動\n</earlier_requests>\n\n計画エラー"
+                    }
+                ],
+                "provider": "claude",
+                "purpose": "ローカルPC操作",
+                "turn": 9
+            }
+        },
+        {
+            "args": {
+                "destination_dir": "<HOME>\\Documents\\Out",
+                "sources": [
+                    "x"
+                ]
+            },
+            "call": "plan_move",
+            "kind": "chat",
+            "turn": 9
+        },
+        {
+            "send": {
+                "messages": 7,
+                "new": [
+                    {
+                        "role": "assistant",
+                        "text": "```json\n{\"tool_calls\": [{\"name\": \"plan_move\", \"arguments\": {\"sources\": [\"x\"], \"destination_dir\": \"<HOME>\\\\Documents\\\\Out\"}}]}\n```"
+                    },
+                    {
+                        "role": "user",
+                        "text": "<tool_results>\n[{\"error\":\"見つかりません\",\"ok\":false,\"tool\":\"plan_move\"}]\n</tool_results>\nReview the results above. If needed, make further tool calls (a ```json block); otherwise, if done or a plan was created, reply to the user clearly WITHOUT a JSON block, in the same language the user wrote in (English request → English answer, 日本語の依頼 → 日本語で回答)."
+                    }
+                ],
+                "provider": "claude",
+                "purpose": "ローカルPC操作",
+                "turn": 9
+            }
+        },
+        {
+            "step": "act"
+        },
+        {
+            "args": {
+                "allow_build_outputs": true,
+                "targets": [
+                    "<HOME>\\Documents\\one.txt",
+                    "<HOME>\\Documents\\two.txt"
+                ]
+            },
+            "call": "plan_recycle",
+            "kind": "plan",
+            "turn": 10
+        },
+        {
+            "step": "act"
+        },
+        {
+            "args": {
+                "keep_paths": [
+                    "<HOME>\\Documents\\two.txt"
+                ],
+                "targets": [
+                    "<HOME>\\Documents\\one.txt"
+                ]
+            },
+            "call": "plan_recycle",
+            "kind": "plan",
+            "turn": 11
+        },
+        {
+            "box": "一括計画エラー",
+            "text": "内容が違います"
+        },
+        {
+            "step": "act"
+        },
+        {
+            "args": {
+                "allow_build_outputs": true,
+                "targets": [
+                    "<HOME>\\Documents\\one.txt"
+                ]
+            },
+            "call": "plan_recycle",
+            "kind": "plan",
+            "turn": 12
+        },
+        {
+            "step": "stop"
+        },
+        {
+            "cancel": "plan",
+            "turn": 12
+        },
+        {
+            "step": "history"
+        },
+        {
+            "args": {
+                "include_lock_paths": true,
+                "limit": 100,
+                "query": ""
+            },
+            "call": "list_operations",
+            "kind": "history_list",
+            "turn": 0
+        },
+        {
+            "step": "history_undo"
+        },
+        {
+            "box": "操作を元に戻す",
+            "text": "次の操作を元に戻しますか？\n\n移動\n\nファイルは元の場所へ戻ります（コピーで作られたファイルはごみ箱へ）。"
+        },
+        {
+            "args": {
+                "confirm_token": "f90431b8f0528e02cce143991b64559b",
+                "op_id": "loc2"
+            },
+            "call": "undo_operation",
+            "kind": "history_undo",
+            "turn": 0
+        },
+        {
+            "args": {
+                "include_lock_paths": true,
+                "limit": 100,
+                "query": ""
+            },
+            "call": "list_operations",
+            "kind": "history_list",
+            "turn": 0
+        },
+        {
+            "step": "history_undo"
+        },
+        {
+            "box": "操作を元に戻す",
+            "text": "次の操作を元に戻しますか？\n\n移動\n\nファイルは元の場所へ戻ります（コピーで作られたファイルはごみ箱へ）。"
+        },
+        {
+            "args": {
+                "confirm_token": "476b1d6b94bcb34d52fa271c6f066e42",
+                "op_id": "loc3"
+            },
+            "call": "undo_operation",
+            "kind": "history_undo",
+            "turn": 0
+        },
+        {
+            "step": "reload"
+        }
+    ],
+    "problems": [
+    ]
+}

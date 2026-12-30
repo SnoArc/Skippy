@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "files": 3,
+ "skipped_private": 3,
+ "skipped_invalid": 3,
+ "tags": [
+  "x"
+ ],
+ "removed": false,
+ "changed": 3,
+ "summary": "x"
+}

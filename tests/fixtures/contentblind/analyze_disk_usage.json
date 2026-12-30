@@ -1,0 +1,59 @@
+{
+ "unreadable_folders": 3,
+ "root": "x",
+ "file_system": "x",
+ "volume_total": 997766197248,
+ "volume_used": 860055728128,
+ "indexed_local_bytes": 191687036256,
+ "cloud_only_bytes": 0,
+ "unindexed_or_excluded_bytes": 668368691872,
+ "total_alloc_bytes": 191687036256,
+ "total_logical_bytes": 191275580527,
+ "total_files": 240018,
+ "cloud_only_count": 0,
+ "cloud_only_logical_bytes": 0,
+ "size_note": "x",
+ "folders": [
+  {
+   "folder": "x",
+   "alloc_bytes": 46927608432,
+   "logical_bytes": 46906014663,
+   "file_count": 10611
+  },
+  {
+   "folder": "x",
+   "alloc_bytes": 35992451152,
+   "logical_bytes": 35863595397,
+   "file_count": 71424
+  },
+  {
+   "folder": "x",
+   "alloc_bytes": 25573471040,
+   "logical_bytes": 25521608169,
+   "file_count": 28026
+  }
+ ],
+ "largest_files": [
+  {
+   "path": "x",
+   "name": "x",
+   "alloc_bytes": 10023710720,
+   "logical_bytes": 10023706669,
+   "is_cloud_only": false
+  },
+  {
+   "path": "x",
+   "name": "x",
+   "alloc_bytes": 5501603840,
+   "logical_bytes": 5501602712,
+   "is_cloud_only": false
+  },
+  {
+   "path": "x",
+   "name": "x",
+   "alloc_bytes": 3492880384,
+   "logical_bytes": 3492880105,
+   "is_cloud_only": false
+  }
+ ]
+}

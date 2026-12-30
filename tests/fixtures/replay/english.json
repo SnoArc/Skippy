@@ -1,0 +1,384 @@
+{
+ "language": "en",
+ "steps": [
+  {
+   "ask": "find estimates",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"estimate\"}}]}\n```",
+    "I found 2 files. [[rows: 2]]"
+   ],
+   "tools": [
+    {
+     "tool": "search_local",
+     "result": {
+      "snapshot_id": "s1",
+      "total_count": 2,
+      "page": 1,
+      "page_size": 20,
+      "page_count": 1,
+      "elapsed_ms": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "estimate1.xlsx",
+        "path": "{HOME}\\Documents\\estimate1.xlsx",
+        "type": "XLSX",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 2,
+        "name": "estimate2.xlsx",
+        "path": "{HOME}\\Documents\\estimate2.xlsx",
+        "type": "XLSX",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ask": "1",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_copy\", \"arguments\": {\"source_index\": 1, \"destination_dir\": \"{HOME}\\\\Documents\\\\Out\"}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "plan_copy",
+     "result": {
+      "plan_id": "e1",
+      "confirm_token": "never-shown",
+      "action": "copy",
+      "operation_type": "copy",
+      "can_execute": true,
+      "total_files": 1,
+      "actionable_count": 1,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\Out",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\estimate1.xlsx",
+        "destination": "{HOME}\\Documents\\Out\\estimate1.xlsx",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\estimate1.xlsx",
+        "d": "{HOME}\\Documents\\Out\\estimate1.xlsx",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "ask": "clean up",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_recycle\", \"arguments\": {\"targets\": [\"C:\\\\Windows\"]}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_recycle\", \"arguments\": {\"targets\": [\"C:\\\\Windows\"]}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "plan_recycle",
+     "result": {
+      "plan_id": "e2",
+      "confirm_token": "never-shown",
+      "action": "recycle",
+      "operation_type": "recycle",
+      "can_execute": false,
+      "total_files": 0,
+      "actionable_count": 0,
+      "skipped_count": 0,
+      "blocked_count": 1,
+      "total_size_display": "4 KB",
+      "destination_root": "",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [
+       "System folder"
+      ],
+      "items": [
+       {
+        "source": "C:\\Windows",
+        "status": "blocked",
+        "reason": "Protected"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "C:\\Windows",
+        "d": "",
+        "st": "blocked",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    },
+    {
+     "tool": "plan_recycle",
+     "result": {
+      "plan_id": "e2",
+      "confirm_token": "never-shown",
+      "action": "recycle",
+      "operation_type": "recycle",
+      "can_execute": false,
+      "total_files": 0,
+      "actionable_count": 0,
+      "skipped_count": 0,
+      "blocked_count": 1,
+      "total_size_display": "4 KB",
+      "destination_root": "",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [
+       "System folder"
+      ],
+      "items": [
+       {
+        "source": "C:\\Windows",
+        "status": "blocked",
+        "reason": "Protected"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "C:\\Windows",
+        "d": "",
+        "st": "blocked",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "op": "loose",
+   "question": "/sort find the loose files",
+   "tools": [
+    {
+     "tool": "suggest_sorting",
+     "result": {
+      "total": 2,
+      "skipped_in_own_folder": 3,
+      "items": [
+       {
+        "index": 1,
+        "name": "a.pdf",
+        "path": "{HOME}\\Documents\\a.pdf",
+        "type": "PDF",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "destination": "{HOME}\\Documents\\PDF"
+       },
+       {
+        "index": 1,
+        "name": "b.x",
+        "path": "{HOME}\\Documents\\b.x",
+        "type": "X",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "plan_organize",
+     "result": {
+      "plan_id": "e3",
+      "confirm_token": "never-shown",
+      "action": "move",
+      "operation_type": "move",
+      "can_execute": true,
+      "total_files": 1,
+      "actionable_count": 1,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\PDF",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\a.pdf",
+        "destination": "{HOME}\\Documents\\PDF\\a.pdf",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\a.pdf",
+        "d": "{HOME}\\Documents\\PDF\\a.pdf",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "op": "pipeline",
+   "preset": "p",
+   "label": "P",
+   "folder": "{HOME}\\Documents",
+   "tools": [
+    {
+     "tool": "run_pipeline",
+     "result": {
+      "ok": true,
+      "run_id": "r1",
+      "preset_name": "見積",
+      "source_files_total": 115,
+      "dedup_skipped": 4,
+      "kept_units": 2,
+      "elapsed_ms": 9,
+      "read_errors": 1,
+      "skipped_private": 2,
+      "funnel": [
+       {
+        "stage": "scan",
+        "label": "対象",
+        "remaining": 115,
+        "removed": 0
+       },
+       {
+        "stage": "topic",
+        "remaining": 2,
+        "removed": 113
+       }
+      ],
+      "buckets": [
+       {
+        "name": "N1",
+        "count": 1
+       }
+      ],
+      "items": [
+       {
+        "index": 1,
+        "name": "a.xlsx",
+        "path": "{HOME}\\Documents\\a.xlsx",
+        "type": "XLSX",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "unit_label": "Sheet 1",
+        "bucket": "N1"
+       },
+       {
+        "index": 1,
+        "name": "b.jpg",
+        "path": "{HOME}\\Documents\\b.jpg",
+        "type": "JPG",
+        "is_folder": false,
+        "size_bytes": 3000000,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "width": 640,
+        "height": 480
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ask": "keep going forever",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"list_tags\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"list_tags\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"list_tags\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"list_tags\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"list_tags\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"list_tags\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"list_tags\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"list_tags\", \"arguments\": {}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "list_tags",
+     "result": {
+      "tags": []
+     }
+    },
+    {
+     "tool": "list_tags",
+     "result": {
+      "tags": []
+     }
+    },
+    {
+     "tool": "list_tags",
+     "result": {
+      "tags": []
+     }
+    },
+    {
+     "tool": "list_tags",
+     "result": {
+      "tags": []
+     }
+    },
+    {
+     "tool": "list_tags",
+     "result": {
+      "tags": []
+     }
+    },
+    {
+     "tool": "list_tags",
+     "result": {
+      "tags": []
+     }
+    }
+   ]
+  }
+ ]
+}

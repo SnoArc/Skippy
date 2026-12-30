@@ -1,0 +1,25 @@
+{
+ "state": "x",
+ "total_files": 165446,
+ "total_folders": 21426,
+ "total_projects": 34,
+ "excluded_count": 521,
+ "last_updated": "x",
+ "indexing_progress": 0,
+ "scanned_so_far": 0,
+ "indexed_roots": [
+  "x"
+ ],
+ "unprivileged_usn_supported": true,
+ "content_state": "x",
+ "content_indexed_docs": 2979,
+ "content_pending_docs": 0,
+ "content_processed": 0,
+ "content_total": 0,
+ "content_workers": 0,
+ "content_last_updated": "x",
+ "content_skipped_no_text": 185,
+ "content_skipped_encrypted": 0,
+ "content_skipped_cloud_only": 110,
+ "sqlite_version": "x"
+}

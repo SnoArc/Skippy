@@ -1,0 +1,53 @@
+{
+ "snapshot_id": "x",
+ "total_count": 28,
+ "page": 1,
+ "page_size": 30,
+ "page_count": 1,
+ "elapsed_ms": 192,
+ "indexing": false,
+ "indexing_progress": 0,
+ "project_files_excluded": false,
+ "folder_breakdown": [],
+ "items": [
+  {
+   "index": 1,
+   "name": "x",
+   "path": "x",
+   "type": "x",
+   "is_folder": true,
+   "size_bytes": 0,
+   "alloc_bytes": 0,
+   "created": "x",
+   "modified": "x",
+   "is_cloud_only": false,
+   "project_type": "x"
+  },
+  {
+   "index": 2,
+   "name": "x",
+   "path": "x",
+   "type": "x",
+   "is_folder": true,
+   "size_bytes": 0,
+   "alloc_bytes": 0,
+   "created": "x",
+   "modified": "x",
+   "is_cloud_only": false,
+   "project_type": "x"
+  },
+  {
+   "index": 3,
+   "name": "x",
+   "path": "x",
+   "type": "x",
+   "is_folder": true,
+   "size_bytes": 0,
+   "alloc_bytes": 0,
+   "created": "x",
+   "modified": "x",
+   "is_cloud_only": false,
+   "project_type": "x"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "ok": true,
+ "query": "",
+ "count": 5,
+ "operations": [
+  {
+   "op_id": "x",
+   "time": "x",
+   "type": "x",
+   "state": "x",
+   "item_count": 3,
+   "total_bytes": 209323697,
+   "matches": 3,
+   "can_undo": true,
+   "items": [
+    {
+     "source": "x",
+     "destination": "x",
+     "dir": false
+    },
+    {
+     "source": "x",
+     "destination": "x",
+     "dir": false
+    },
+    {
+     "source": "x",
+     "destination": "x",
+     "dir": false
+    }
+   ]
+  },
+  {
+   "op_id": "x",
+   "time": "x",
+   "type": "x",
+   "state": "x",
+   "item_count": 2,
+   "total_bytes": 10457,
+   "matches": 2,
+   "can_undo": true,
+   "items": [
+    {
+     "source": "x",
+     "destination": "x",
+     "dir": false
+    },
+    {
+     "source": "x",
+     "destination": "x",
+     "dir": false
+    }
+   ]
+  },
+  {
+   "op_id": "x",
+   "time": "x",
+   "type": "x",
+   "state": "x",
+   "item_count": 1,
+   "total_bytes": 14337970,
+   "matches": 1,
+   "can_undo": true,
+   "items": [
+    {
+     "source": "x",
+     "destination": "x",
+     "dir": false
+    }
+   ]
+  }
+ ]
+}

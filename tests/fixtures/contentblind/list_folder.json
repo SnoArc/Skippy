@@ -1,0 +1,38 @@
+{
+ "incomplete": true,
+ "folder": "x",
+ "total_count": 36,
+ "truncated": false,
+ "items": [
+  {
+   "name": "x",
+   "path": "x",
+   "is_folder": true,
+   "type": "x",
+   "size_bytes": 0,
+   "created": "x",
+   "modified": "x",
+   "is_cloud_only": false
+  },
+  {
+   "name": "x",
+   "path": "x",
+   "is_folder": true,
+   "type": "x",
+   "size_bytes": 0,
+   "created": "x",
+   "modified": "x",
+   "is_cloud_only": false
+  },
+  {
+   "name": "x",
+   "path": "x",
+   "is_folder": true,
+   "type": "x",
+   "size_bytes": 0,
+   "created": "x",
+   "modified": "x",
+   "is_cloud_only": false
+  }
+ ]
+}

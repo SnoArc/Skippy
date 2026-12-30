@@ -1,0 +1,568 @@
+{
+ "language": "ja",
+ "steps": [
+  {
+   "ask": "見積を探して",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"見積\", \"limit\": 50}}, {\"name\": \"search_local\", \"arguments\": {\"query\": \"図面\"}}, {\"name\": \"search_local_content\", \"arguments\": {\"query\": \"見積\"}}]}\n```",
+    "見積は3件あります。[[rows: 3, 1]]\n[[choices: デスクトップ（おすすめ） | ドキュメント | @browse]]"
+   ],
+   "tools": [
+    {
+     "tool": "search_local",
+     "result": {
+      "snapshot_id": "s1",
+      "total_count": 3,
+      "page": 1,
+      "page_size": 20,
+      "page_count": 1,
+      "elapsed_ms": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "見積A.xlsx",
+        "path": "{HOME}\\Documents\\見積A.xlsx",
+        "type": "XLSX",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 2,
+        "name": "見積B.xlsx",
+        "path": "{HOME}\\Documents\\見積B.xlsx",
+        "type": "XLSX",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 3,
+        "name": "図面C.pdf",
+        "path": "{HOME}\\Documents\\図面C.pdf",
+        "type": "PDF",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "search_local",
+     "result": {
+      "snapshot_id": "s2",
+      "total_count": 2,
+      "page": 1,
+      "page_size": 20,
+      "page_count": 1,
+      "elapsed_ms": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "図面C.pdf",
+        "path": "{HOME}\\Documents\\図面C.pdf",
+        "type": "PDF",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 2,
+        "name": "図面D.pdf",
+        "path": "{HOME}\\Documents\\図面D.pdf",
+        "type": "PDF",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "search_local_content",
+     "result": {
+      "snapshot_id": "s3",
+      "total_count": 2,
+      "page": 1,
+      "page_size": 20,
+      "page_count": 1,
+      "elapsed_ms": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "見積A.xlsx",
+        "path": "{HOME}\\Documents\\見積A.xlsx",
+        "type": "XLSX",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "snippet": "…見積金額…"
+       },
+       {
+        "index": 1,
+        "name": "議事録.docx",
+        "path": "{HOME}\\Documents\\議事録.docx",
+        "type": "DOCX",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08",
+        "snippet": "見積の件"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ask": "#1 と #4 と #5 をコピーして",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_copy\", \"arguments\": {\"source_indices\": [1, 4, 5], \"destination_dir\": \"{HOME}\\\\Documents\\\\Out\"}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "plan_copy",
+     "result": {
+      "plan_id": "p1",
+      "confirm_token": "never-shown",
+      "action": "copy",
+      "operation_type": "copy",
+      "can_execute": true,
+      "total_files": 2,
+      "actionable_count": 2,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\Out",
+      "source_breakdown": {
+       "{HOME}\\Documents": 2
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\見積A.xlsx",
+        "destination": "{HOME}\\Documents\\Out\\見積A.xlsx",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\図面D.pdf",
+        "destination": "{HOME}\\Documents\\Out\\図面D.pdf",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\見積A.xlsx",
+        "d": "{HOME}\\Documents\\Out\\見積A.xlsx",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 1,
+        "s": "{HOME}\\Documents\\図面D.pdf",
+        "d": "{HOME}\\Documents\\Out\\図面D.pdf",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 2
+     }
+    }
+   ]
+  },
+  {
+   "ask": "99番を移動",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_move\", \"arguments\": {\"source_indices\": [1, 99], \"destination_dir\": \"{HOME}\\\\Documents\\\\Out\"}}]}\n```",
+    "99番は見つかりませんでした。"
+   ],
+   "tools": []
+  },
+  {
+   "ask": "フォルダ分けして",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_organize\", \"arguments\": {\"operation\": \"move\", \"snapshot_id\": \"made-up\", \"buckets\": [{\"name\": \"a\", \"destination_dir\": \"{HOME}\\\\Documents\\\\Out\\\\a\", \"source_indices\": [1, 2]}, {\"name\": \"b\", \"destination_dir\": \"{HOME}\\\\Documents\\\\Out\\\\b\", \"sources\": [\"{HOME}\\\\Documents\\\\x.txt\"], \"source_indices\": [3]}]}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "plan_organize",
+     "result": {
+      "plan_id": "p2",
+      "confirm_token": "never-shown",
+      "action": "move",
+      "operation_type": "move",
+      "can_execute": true,
+      "total_files": 3,
+      "actionable_count": 3,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\Out\\a",
+      "source_breakdown": {
+       "{HOME}\\Documents": 3
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\見積A.xlsx",
+        "destination": "{HOME}\\Documents\\Out\\a\\見積A.xlsx",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\見積B.xlsx",
+        "destination": "{HOME}\\Documents\\Out\\a\\見積B.xlsx",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\図面C.pdf",
+        "destination": "{HOME}\\Documents\\Out\\b\\図面C.pdf",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\見積A.xlsx",
+        "d": "{HOME}\\Documents\\Out\\a\\見積A.xlsx",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 1,
+        "s": "{HOME}\\Documents\\見積B.xlsx",
+        "d": "{HOME}\\Documents\\Out\\a\\見積B.xlsx",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 2,
+        "s": "{HOME}\\Documents\\図面C.pdf",
+        "d": "{HOME}\\Documents\\Out\\b\\図面C.pdf",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 3
+     }
+    }
+   ]
+  },
+  {
+   "ask": "フォルダ分け（無い番号）",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_organize\", \"arguments\": {\"buckets\": [{\"name\": \"a\", \"destination_dir\": \"{HOME}\\\\Documents\\\\Out\\\\a\", \"source_indices\": [88, 1, 77]}]}}]}\n```",
+    "77 と 88 はありません。"
+   ],
+   "tools": []
+  },
+  {
+   "ask": "2番のフォルダを見せて",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"list_folder\", \"arguments\": {\"source_index\": 2}}, {\"name\": \"get_file_info\", \"arguments\": {\"source_indices\": [4]}}, {\"name\": \"read_text_preview\", \"arguments\": {\"path\": \"{HOME}\\\\Documents\\\\memo.txt\"}}, {\"name\": \"get_file_info\", \"arguments\": {\"source_index\": 77}}]}\n```",
+    "以上です。"
+   ],
+   "tools": [
+    {
+     "tool": "list_folder",
+     "result": {
+      "folder": "{HOME}\\Documents",
+      "total_count": 4,
+      "items": [
+       {
+        "index": 1,
+        "name": "見積A.xlsx",
+        "path": "{HOME}\\Documents\\見積A.xlsx",
+        "type": "XLSX",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 2,
+        "name": "見積B.xlsx",
+        "path": "{HOME}\\Documents\\見積B.xlsx",
+        "type": "XLSX",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 1,
+        "name": "Sub",
+        "path": "{HOME}\\Documents\\Sub",
+        "type": "",
+        "is_folder": true,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "get_file_info",
+     "result": {
+      "path": "{HOME}\\Documents\\図面D.pdf",
+      "name": "図面D.pdf",
+      "size_bytes": 7
+     }
+    },
+    {
+     "tool": "read_text_preview",
+     "error": "content_blind"
+    }
+   ]
+  },
+  {
+   "ask": "検索の続き",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"写真\", \"limit\": 2}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"写真\", \"limit\": 2, \"page\": 2}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"別の語\"}}]}\n```",
+    "写真は4件です。"
+   ],
+   "tools": [
+    {
+     "tool": "search_local",
+     "result": {
+      "snapshot_id": "s10",
+      "total_count": 4,
+      "page": 1,
+      "page_size": 2,
+      "page_count": 2,
+      "elapsed_ms": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "p1.jpg",
+        "path": "{HOME}\\Documents\\p1.jpg",
+        "type": "JPG",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 2,
+        "name": "p2.jpg",
+        "path": "{HOME}\\Documents\\p2.jpg",
+        "type": "JPG",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "search_local",
+     "result": {
+      "snapshot_id": "s11",
+      "total_count": 4,
+      "page": 2,
+      "page_size": 2,
+      "page_count": 2,
+      "elapsed_ms": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "p3.jpg",
+        "path": "{HOME}\\Documents\\p3.jpg",
+        "type": "JPG",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 2,
+        "name": "p4.jpg",
+        "path": "{HOME}\\Documents\\p4.jpg",
+        "type": "JPG",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "search_local",
+     "result": {
+      "snapshot_id": "s12",
+      "total_count": 1,
+      "page": 1,
+      "page_size": 20,
+      "page_count": 1,
+      "elapsed_ms": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "q1.txt",
+        "path": "{HOME}\\Documents\\q1.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ask": "p3 と q1 をごみ箱へ",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_recycle\", \"arguments\": {\"source_indices\": [3, 5]}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "plan_recycle",
+     "result": {
+      "plan_id": "p3",
+      "confirm_token": "never-shown",
+      "action": "recycle",
+      "operation_type": "recycle",
+      "can_execute": true,
+      "total_files": 2,
+      "actionable_count": 2,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "",
+      "source_breakdown": {
+       "{HOME}\\Documents": 2
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\p3.jpg",
+        "destination": "",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\q1.txt",
+        "destination": "",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\p3.jpg",
+        "d": "",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 1,
+        "s": "{HOME}\\Documents\\q1.txt",
+        "d": "",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 2
+     }
+    }
+   ]
+  },
+  {
+   "op": "page",
+   "turn": 6,
+   "page": 1,
+   "tools": [
+    {
+     "tool": "search_local",
+     "result": {
+      "snapshot_id": "s13",
+      "total_count": 1,
+      "page": 1,
+      "page_size": 20,
+      "page_count": 1,
+      "elapsed_ms": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "q1.txt",
+        "path": "{HOME}\\Documents\\q1.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "page",
+   "turn": 6,
+   "page": 2,
+   "tools": [
+    {
+     "tool": "search_local",
+     "error": "ページがありません"
+    }
+   ]
+  },
+  {
+   "op": "reload"
+  },
+  {
+   "ask": "1番にタグ",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"tag_files\", \"arguments\": {\"source_index\": 1, \"tags\": [\"重要\"]}}]}\n```",
+    "付けました。"
+   ]
+  }
+ ]
+}

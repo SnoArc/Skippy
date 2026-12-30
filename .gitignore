@@ -1,0 +1,25 @@
+# Build output
+out/
+build/
+.vs/
+CMakeUserPresets.json
+
+# .NET LocalFiles.Mcp build outputs
+TestResults/
+local_mcp/**/bin/
+local_mcp/**/obj/
+*.user
+
+# Python
+__pycache__/
+*.pyc
+
+# Runtime data (knowledge base, ONNX models, portable-mode settings)
+backend/rag_db/
+# Data of a removed feature: never commit an old copy
+backend/gaisan/
+backend/models/
+settings/
+
+# llama.cpp server binaries (downloaded, not committed)
+tools/llama-server/

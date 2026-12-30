@@ -1,0 +1,892 @@
+{
+ "language": "ja",
+ "steps": [
+  {
+   "ask": "Documents を整理",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"list_folder\", \"arguments\": {\"path\": \"{HOME}\\\\Documents\"}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_move\", \"arguments\": {\"sources\": [\"{HOME}\\\\Documents\\\\one.txt\"], \"destination_dir\": \"{HOME}\\\\Documents\\\\Out\"}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "list_folder",
+     "result": {
+      "folder": "{HOME}\\Documents",
+      "total_count": 4,
+      "items": [
+       {
+        "index": 1,
+        "name": "one.txt",
+        "path": "{HOME}\\Documents\\one.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 2,
+        "name": "two.txt",
+        "path": "{HOME}\\Documents\\two.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 3,
+        "name": "three.txt",
+        "path": "{HOME}\\Documents\\three.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 1,
+        "name": "Sub",
+        "path": "{HOME}\\Documents\\Sub",
+        "type": "",
+        "is_folder": true,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "plan_move",
+     "result": {
+      "plan_id": "a1",
+      "confirm_token": "never-shown",
+      "action": "move",
+      "operation_type": "move",
+      "can_execute": true,
+      "total_files": 1,
+      "actionable_count": 1,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\Out",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\one.txt",
+        "destination": "{HOME}\\Documents\\Out\\one.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\one.txt",
+        "d": "{HOME}\\Documents\\Out\\one.txt",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "op": "execute",
+   "turn": 0,
+   "tools": [
+    {
+     "tool": "execute_plan",
+     "result": {
+      "op_id": "loc1",
+      "succeeded": 1,
+      "failed": 0,
+      "total_files": 1,
+      "summary": "1 件を移動しました。",
+      "emptied_folders": [
+       "{HOME}\\Documents\\空1",
+       "{HOME}\\Documents\\空2"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "refs",
+   "turn": 0,
+   "tools": [
+    {
+     "tool": "update_references",
+     "result": {
+      "ok": true,
+      "summary": "2 か所を書き換えました。",
+      "skipped": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "errors": [
+       "e1"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "sweep",
+   "turn": 0,
+   "tools": [
+    {
+     "tool": "plan_recycle",
+     "result": {
+      "plan_id": "a2",
+      "confirm_token": "never-shown",
+      "action": "recycle",
+      "operation_type": "recycle",
+      "can_execute": true,
+      "total_files": 1,
+      "actionable_count": 1,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\空1",
+        "destination": "",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\空1",
+        "d": "",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "op": "cancel_plan",
+   "turn": 1
+  },
+  {
+   "op": "undo",
+   "turn": 0,
+   "tools": [
+    {
+     "tool": "undo_operation",
+     "result": {
+      "needs_permanent_copy_confirm": true,
+      "summary": "大容量コピー"
+     }
+    },
+    {
+     "tool": "undo_operation",
+     "result": {
+      "failed": 0,
+      "summary": "戻しました。",
+      "references_restored": 2,
+      "references_summary": "参照も戻しました"
+     }
+    }
+   ]
+  },
+  {
+   "ask": "消して",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_recycle\", \"arguments\": {\"targets\": [\"C:\\\\Windows\"]}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_recycle\", \"arguments\": {\"targets\": [\"C:\\\\Windows\"]}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "plan_recycle",
+     "result": {
+      "plan_id": "a3",
+      "confirm_token": "never-shown",
+      "action": "recycle",
+      "operation_type": "recycle",
+      "can_execute": false,
+      "total_files": 0,
+      "actionable_count": 0,
+      "skipped_count": 0,
+      "blocked_count": 1,
+      "total_size_display": "4 KB",
+      "destination_root": "",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [
+       "システムフォルダです"
+      ],
+      "items": [
+       {
+        "source": "C:\\Windows",
+        "status": "blocked",
+        "reason": "保護されています"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "C:\\Windows",
+        "d": "",
+        "st": "blocked",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    },
+    {
+     "tool": "plan_recycle",
+     "result": {
+      "plan_id": "a3",
+      "confirm_token": "never-shown",
+      "action": "recycle",
+      "operation_type": "recycle",
+      "can_execute": false,
+      "total_files": 0,
+      "actionable_count": 0,
+      "skipped_count": 0,
+      "blocked_count": 1,
+      "total_size_display": "4 KB",
+      "destination_root": "",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [
+       "システムフォルダです"
+      ],
+      "items": [
+       {
+        "source": "C:\\Windows",
+        "status": "blocked",
+        "reason": "保護されています"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "C:\\Windows",
+        "d": "",
+        "st": "blocked",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "ask": "もうある物をコピー",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_copy\", \"arguments\": {\"sources\": [\"{HOME}\\\\Documents\\\\one.txt\"], \"destination_dir\": \"{HOME}\\\\Documents\\\\Out\"}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_copy\", \"arguments\": {\"sources\": [\"{HOME}\\\\Documents\\\\one.txt\"], \"destination_dir\": \"{HOME}\\\\Documents\\\\Out\"}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "plan_copy",
+     "result": {
+      "plan_id": "a4",
+      "confirm_token": "never-shown",
+      "action": "copy",
+      "operation_type": "copy",
+      "can_execute": false,
+      "total_files": 0,
+      "actionable_count": 0,
+      "skipped_count": 1,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\Out",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\one.txt",
+        "status": "skip",
+        "reason": "同じファイルがあります"
+       }
+      ],
+      "all_items": [],
+      "total_planned_items": 1
+     }
+    },
+    {
+     "tool": "plan_copy",
+     "result": {
+      "plan_id": "a4",
+      "confirm_token": "never-shown",
+      "action": "copy",
+      "operation_type": "copy",
+      "can_execute": false,
+      "total_files": 0,
+      "actionable_count": 0,
+      "skipped_count": 1,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\Out",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\one.txt",
+        "status": "skip",
+        "reason": "同じファイルがあります"
+       }
+      ],
+      "all_items": [],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "ask": "空の計画",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_rename\", \"arguments\": {\"path\": \"{HOME}\\\\Documents\\\\none\", \"new_name\": \"x\"}}]}\n```",
+    "見つかりませんでした。別の名前で試してください。"
+   ],
+   "tools": [
+    {
+     "tool": "plan_rename",
+     "result": {
+      "plan_id": "a5",
+      "confirm_token": "never-shown",
+      "action": "rename",
+      "operation_type": "rename",
+      "can_execute": false,
+      "total_files": 0,
+      "actionable_count": 0,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "",
+      "source_breakdown": {
+       "{HOME}\\Documents": 0
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [],
+      "all_items": [],
+      "total_planned_items": 0
+     }
+    }
+   ]
+  },
+  {
+   "ask": "たくさん移動",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_local_results\", \"arguments\": {\"snapshot_id\": \"s\", \"operation\": \"move\", \"destination_dir\": \"{HOME}\\\\Documents\\\\Out\"}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "plan_local_results",
+     "result": {
+      "plan_id": "b1",
+      "confirm_token": "never-shown",
+      "action": "move",
+      "operation_type": "move",
+      "can_execute": true,
+      "total_files": 12,
+      "actionable_count": 12,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\Out",
+      "source_breakdown": {
+       "{HOME}\\Documents": 12
+      },
+      "warnings": [
+       "OneDrive のフォルダです"
+      ],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\f00.txt",
+        "destination": "{HOME}\\Documents\\Out\\f00.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\f01.txt",
+        "destination": "{HOME}\\Documents\\Out\\f01.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\f02.txt",
+        "destination": "{HOME}\\Documents\\Out\\f02.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\f03.txt",
+        "destination": "{HOME}\\Documents\\Out\\f03.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\f04.txt",
+        "destination": "{HOME}\\Documents\\Out\\f04.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\f05.txt",
+        "destination": "{HOME}\\Documents\\Out\\f05.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\f06.txt",
+        "destination": "{HOME}\\Documents\\Out\\f06.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\f07.txt",
+        "destination": "{HOME}\\Documents\\Out\\f07.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\f08.txt",
+        "destination": "{HOME}\\Documents\\Out\\f08.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\f09.txt",
+        "destination": "{HOME}\\Documents\\Out\\f09.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\f10.txt",
+        "destination": "{HOME}\\Documents\\Out\\f10.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       },
+       {
+        "source": "{HOME}\\Documents\\f11.txt",
+        "destination": "{HOME}\\Documents\\Out\\f11.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\f00.txt",
+        "d": "{HOME}\\Documents\\Out\\f00.txt",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 1,
+        "s": "{HOME}\\Documents\\f01.txt",
+        "d": "{HOME}\\Documents\\Out\\f01.txt",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 2,
+        "s": "{HOME}\\Documents\\f02.txt",
+        "d": "{HOME}\\Documents\\Out\\f02.txt",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 3,
+        "s": "{HOME}\\Documents\\f03.txt",
+        "d": "{HOME}\\Documents\\Out\\f03.txt",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 4,
+        "s": "{HOME}\\Documents\\f04.txt",
+        "d": "{HOME}\\Documents\\Out\\f04.txt",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 5,
+        "s": "{HOME}\\Documents\\f05.txt",
+        "d": "{HOME}\\Documents\\Out\\f05.txt",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 6,
+        "s": "{HOME}\\Documents\\f06.txt",
+        "d": "{HOME}\\Documents\\Out\\f06.txt",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 7,
+        "s": "{HOME}\\Documents\\f07.txt",
+        "d": "{HOME}\\Documents\\Out\\f07.txt",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 8,
+        "s": "{HOME}\\Documents\\f08.txt",
+        "d": "{HOME}\\Documents\\Out\\f08.txt",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 9,
+        "s": "{HOME}\\Documents\\f09.txt",
+        "d": "{HOME}\\Documents\\Out\\f09.txt",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 10,
+        "s": "{HOME}\\Documents\\f10.txt",
+        "d": "{HOME}\\Documents\\Out\\f10.txt",
+        "st": "ok",
+        "sz": 2048
+       },
+       {
+        "i": 11,
+        "s": "{HOME}\\Documents\\f11.txt",
+        "d": "{HOME}\\Documents\\Out\\f11.txt",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 12
+     }
+    }
+   ]
+  },
+  {
+   "op": "execute",
+   "turn": 5,
+   "tools": [
+    {
+     "tool": "execute_plan",
+     "result": {
+      "op_id": "loc2",
+      "succeeded": 3,
+      "failed": 2,
+      "total_files": 5,
+      "summary": "一部失敗",
+      "errors": [
+       "f1.txt: 使用中",
+       "f2.txt: 使用中",
+       "f3.txt: 権限なし"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "undo",
+   "turn": 5,
+   "tools": [
+    {
+     "tool": "undo_operation",
+     "error": "サーバーエラー"
+    }
+   ]
+  },
+  {
+   "ask": "移動した物はどこ",
+   "mode": "local",
+   "llm": [
+    "Out フォルダです。"
+   ]
+  },
+  {
+   "ask": "もう一度",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_move\", \"arguments\": {\"sources\": [\"{HOME}\\\\Documents\\\\two.txt\"], \"destination_dir\": \"{HOME}\\\\Documents\\\\Out\"}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "plan_move",
+     "result": {
+      "plan_id": "a6",
+      "confirm_token": "never-shown",
+      "action": "move",
+      "operation_type": "move",
+      "can_execute": true,
+      "total_files": 1,
+      "actionable_count": 1,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\Out",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\two.txt",
+        "destination": "{HOME}\\Documents\\Out\\two.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\two.txt",
+        "d": "{HOME}\\Documents\\Out\\two.txt",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "op": "execute",
+   "turn": 7,
+   "tools": [
+    {
+     "tool": "execute_plan",
+     "wait": true
+    }
+   ]
+  },
+  {
+   "op": "stop"
+  },
+  {
+   "ask": "計画エラー",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_move\", \"arguments\": {\"sources\": [\"x\"], \"destination_dir\": \"{HOME}\\\\Documents\\\\Out\"}}]}\n```",
+    "できませんでした。"
+   ],
+   "tools": [
+    {
+     "tool": "plan_move",
+     "error": "見つかりません"
+    }
+   ]
+  },
+  {
+   "op": "act",
+   "turn": 0,
+   "action": "recycle",
+   "paths": [
+    "{HOME}\\Documents\\one.txt",
+    "{HOME}\\Documents\\two.txt"
+   ],
+   "tools": [
+    {
+     "tool": "plan_recycle",
+     "result": {
+      "plan_id": "a7",
+      "confirm_token": "never-shown",
+      "action": "recycle",
+      "operation_type": "recycle",
+      "can_execute": false,
+      "total_files": 0,
+      "actionable_count": 0,
+      "skipped_count": 0,
+      "blocked_count": 1,
+      "total_size_display": "4 KB",
+      "destination_root": "",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\one.txt",
+        "status": "blocked",
+        "reason": "使用中"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\one.txt",
+        "d": "",
+        "st": "blocked",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "op": "act",
+   "turn": 0,
+   "action": "recycle_dups",
+   "paths": [
+    "{HOME}\\Documents\\one.txt"
+   ],
+   "keeps": [
+    "{HOME}\\Documents\\two.txt"
+   ],
+   "tools": [
+    {
+     "tool": "plan_recycle",
+     "error": "内容が違います"
+    }
+   ]
+  },
+  {
+   "op": "act",
+   "turn": 0,
+   "action": "recycle",
+   "paths": [
+    "{HOME}\\Documents\\one.txt"
+   ],
+   "tools": [
+    {
+     "tool": "plan_recycle",
+     "wait": true
+    }
+   ]
+  },
+  {
+   "op": "stop"
+  },
+  {
+   "op": "history",
+   "tools": [
+    {
+     "tool": "list_operations",
+     "result": {
+      "operations": [
+       {
+        "op_id": "loc2",
+        "action": "move",
+        "summary": "x",
+        "can_undo": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "history_undo",
+   "op_id": "loc2",
+   "label": "移動",
+   "paths": [
+    "{HOME}\\Documents\\Out\\f00.txt"
+   ],
+   "tools": [
+    {
+     "tool": "undo_operation",
+     "result": {
+      "ok": true,
+      "failed": 0,
+      "summary": "戻しました。"
+     },
+     "progress": {
+      "current": 1,
+      "total": 3
+     }
+    },
+    {
+     "tool": "list_operations",
+     "result": {
+      "operations": []
+     }
+    }
+   ]
+  },
+  {
+   "op": "history_undo",
+   "op_id": "loc3",
+   "label": "移動",
+   "paths": [
+    "{HOME}\\Documents\\Out\\f01.txt"
+   ],
+   "tools": [
+    {
+     "tool": "undo_operation",
+     "error": "失敗"
+    }
+   ]
+  },
+  {
+   "op": "reload"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "unreadable_folders": 3,
+ "ok": true,
+ "folders": [
+  "x",
+  "x"
+ ],
+ "total": 1,
+ "suggested": 0,
+ "truncated": false,
+ "skipped_special_names": 0,
+ "items": [
+  {
+   "path": "x",
+   "name": "x",
+   "folder": "x",
+   "size_bytes": 268772,
+   "modified": "x",
+   "reason": "x",
+   "kind": "x"
+  }
+ ]
+}

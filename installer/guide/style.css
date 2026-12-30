@@ -1,0 +1,27 @@
+@page { size: A4; margin: 12mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: "BIZ UDPGothic","Meiryo UI",Meiryo,sans-serif; font-size: 12.5pt; line-height: 1.5; color: #1c2430; margin: 0; }
+html[lang=en] body { font-family: "Segoe UI",sans-serif; }
+h1 { font-size: 21pt; margin: 0 0 2mm; }
+.lead { margin: 0 0 4mm; }
+.step { display: grid; grid-template-columns: 1fr 84mm; gap: 3mm 6mm; padding: 4mm 0; border-top: 1px solid #c9d1dc; break-inside: avoid; align-items: center; }
+.wide { grid-template-columns: 1fr; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+h2 { font-size: 14.5pt; margin: 0 0 1.5mm; }
+h2 b { display: inline-block; width: 8.5mm; height: 8.5mm; line-height: 8.5mm; border-radius: 50%; background: #2f5597; color: #fff; text-align: center; margin-right: 2mm; font-size: 13pt; }
+p { margin: 0 0 1.5mm; }
+.key { font-weight: 700; color: #1f4a94; }
+.fig { font-size: 9pt; line-height: 1.45; }
+.fig img { width: 100%; border: 1px solid #8a94a3; border-radius: 1mm; display: block; }
+.win { border: 1px solid #8a94a3; border-radius: 1.5mm; padding: 4mm; }
+.win + .win { margin-top: 2.5mm; }
+.blue { background: #1f5fae; color: #fff; border: 0; }
+.big { font-size: 12.5pt; font-weight: 700; margin-bottom: 1.5mm; }
+.btns { display: flex; justify-content: flex-end; gap: 2mm; margin-top: 3mm; }
+.btn { border: 1px solid #8a94a3; padding: .8mm 5mm; background: #f1f3f6; color: #1c2430; border-radius: .8mm; }
+.hit { outline: 1mm solid #e0701a; outline-offset: .7mm; font-weight: 700; }
+u.hit { padding: 0 1mm; }
+.cap { color: #55606f; font-size: 9pt; margin-top: 1mm; }
+.box { border: 1px solid #c9d1dc; border-radius: 2mm; padding: 4mm 5mm; margin-top: 4mm; break-inside: avoid; }
+.box h2 { font-size: 13.5pt; }
+dt { font-weight: 700; } dd { margin: 0 0 2.5mm 0; } dl { margin: 0; } dd:last-child { margin: 0; }

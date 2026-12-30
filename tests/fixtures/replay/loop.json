@@ -1,0 +1,685 @@
+{
+ "language": "ja",
+ "steps": [
+  {
+   "ask": "壊れた JSON",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"x\",}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"切れた\"",
+    "1 件です。"
+   ],
+   "tools": [
+    {
+     "tool": "search_local",
+     "result": {
+      "snapshot_id": "s1",
+      "total_count": 1,
+      "page": 1,
+      "page_size": 20,
+      "page_count": 1,
+      "elapsed_ms": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "切れた.txt",
+        "path": "{HOME}\\Documents\\切れた.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ask": "ずっと壊れている",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"x\",}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"x\",}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"x\",}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"x\",}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"x\",}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"x\",}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"x\",}}]}\n```"
+   ]
+  },
+  {
+   "ask": "計画したと嘘",
+   "mode": "local",
+   "llm": [
+    "移動計画を作成しました。\n| a | b |",
+    "計画は作成していません。"
+   ]
+  },
+  {
+   "ask": "フォルダ「新規」を作ってファイルを移動して",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_create_folder\", \"arguments\": {\"path\": \"{HOME}\\\\Documents\\\\新規\"}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_move\", \"arguments\": {\"sources\": [\"{HOME}\\\\Documents\\\\a.txt\"], \"destination_dir\": \"{HOME}\\\\Documents\\\\新規\"}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "plan_move",
+     "result": {
+      "plan_id": "c1",
+      "confirm_token": "never-shown",
+      "action": "move",
+      "operation_type": "move",
+      "can_execute": true,
+      "total_files": 1,
+      "actionable_count": 1,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents\\新規",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "{HOME}\\Documents\\a.txt",
+        "destination": "{HOME}\\Documents\\新規\\a.txt",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "{HOME}\\Documents\\a.txt",
+        "d": "{HOME}\\Documents\\新規\\a.txt",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "ask": "フォルダだけ",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"plan_create_folder\", \"arguments\": {\"path\": \"{HOME}\\\\Documents\\\\新規\"}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "plan_create_folder",
+     "result": {
+      "plan_id": "c2",
+      "confirm_token": "never-shown",
+      "action": "create_folder",
+      "operation_type": "create_folder",
+      "can_execute": true,
+      "total_files": 1,
+      "actionable_count": 1,
+      "skipped_count": 0,
+      "blocked_count": 0,
+      "total_size_display": "4 KB",
+      "destination_root": "{HOME}\\Documents",
+      "source_breakdown": {
+       "{HOME}\\Documents": 1
+      },
+      "warnings": [],
+      "blocked_reasons": [],
+      "items": [
+       {
+        "source": "",
+        "destination": "{HOME}\\Documents\\新規",
+        "kind": "file",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "status": "ok"
+       }
+      ],
+      "all_items": [
+       {
+        "i": 0,
+        "s": "",
+        "d": "{HOME}\\Documents\\新規",
+        "st": "ok",
+        "sz": 2048
+       }
+      ],
+      "total_planned_items": 1
+     }
+    }
+   ]
+  },
+  {
+   "ask": "使えないツール",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"delete_file\", \"arguments\": {\"path\": \"x\"}}, {\"name\": \"execute_plan\", \"arguments\": {\"plan_id\": \"c1\"}}]}\n```",
+    "使えませんでした。"
+   ]
+  },
+  {
+   "ask": "終わらない",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"get_local_index_status\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"get_local_index_status\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"get_local_index_status\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"get_local_index_status\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"get_local_index_status\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"get_local_index_status\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"get_local_index_status\", \"arguments\": {}}]}\n```",
+    "まとめると、5 件です。"
+   ],
+   "tools": [
+    {
+     "tool": "get_local_index_status",
+     "result": {
+      "total_files": 5
+     }
+    },
+    {
+     "tool": "get_local_index_status",
+     "result": {
+      "total_files": 5
+     }
+    },
+    {
+     "tool": "get_local_index_status",
+     "result": {
+      "total_files": 5
+     }
+    },
+    {
+     "tool": "get_local_index_status",
+     "result": {
+      "total_files": 5
+     }
+    },
+    {
+     "tool": "get_local_index_status",
+     "result": {
+      "total_files": 5
+     }
+    },
+    {
+     "tool": "get_local_index_status",
+     "result": {
+      "total_files": 5
+     }
+    }
+   ]
+  },
+  {
+   "ask": "それでも終わらない",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"get_local_index_status\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"get_local_index_status\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"get_local_index_status\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"get_local_index_status\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"get_local_index_status\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"get_local_index_status\", \"arguments\": {}}]}\n```",
+    "```json\n{\"tool_calls\": [{\"name\": \"get_local_index_status\", \"arguments\": {}}]}\n```",
+    "途中です\n```json\n{\"tool_calls\": [{\"name\": \"get_local_index_status\", \"arguments\": {}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "get_local_index_status",
+     "result": {
+      "total_files": 5
+     }
+    },
+    {
+     "tool": "get_local_index_status",
+     "result": {
+      "total_files": 5
+     }
+    },
+    {
+     "tool": "get_local_index_status",
+     "result": {
+      "total_files": 5
+     }
+    },
+    {
+     "tool": "get_local_index_status",
+     "result": {
+      "total_files": 5
+     }
+    },
+    {
+     "tool": "get_local_index_status",
+     "result": {
+      "total_files": 5
+     }
+    },
+    {
+     "tool": "get_local_index_status",
+     "result": {
+      "total_files": 5
+     }
+    }
+   ]
+  },
+  {
+   "ask": "例と本番",
+   "mode": "local",
+   "llm": [
+    "例:\n```json\n{\"a\": 1}\n```\n本番:\n```json\n{\"tool\": \"list_tags\", \"args\": {}}\n```",
+    "タグは 0 件です。"
+   ],
+   "tools": [
+    {
+     "tool": "list_tags",
+     "result": {
+      "tags": []
+     }
+    }
+   ]
+  },
+  {
+   "ask": "枠なし",
+   "mode": "local",
+   "llm": [
+    "では {\"name\": \"list_rules\", \"arguments\": {}} を使います",
+    "ルールはありません。"
+   ],
+   "tools": [
+    {
+     "tool": "list_rules",
+     "result": {
+      "rules": []
+     }
+    }
+   ]
+  },
+  {
+   "ask": "どこに保存しますか",
+   "mode": "local",
+   "llm": [
+    "見つかりました。どこに保存しますか？\n[[choices: デスクトップ | ドキュメント | デスクトップ | @browse | @type | a | b | c]]"
+   ]
+  },
+  {
+   "ask": "AI のエラー",
+   "mode": "local",
+   "llm": [
+    {
+     "fail": "接続できません"
+    }
+   ]
+  },
+  {
+   "op": "retry",
+   "turn": 11,
+   "llm": [
+    "再試行できました。"
+   ]
+  },
+  {
+   "ask": "止める",
+   "mode": "local",
+   "llm": [
+    {
+     "wait": true
+    }
+   ]
+  },
+  {
+   "op": "stop"
+  },
+  {
+   "ask": "検索中に止める",
+   "mode": "local",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"find_duplicates\", \"arguments\": {\"path\": \"{HOME}\\\\Documents\\\\\"}}]}\n```"
+   ],
+   "tools": [
+    {
+     "tool": "find_duplicates",
+     "wait": true,
+     "progress": {
+      "phase": "hash",
+      "done": 3,
+      "total": 10
+     }
+    }
+   ]
+  },
+  {
+   "op": "stop"
+  },
+  {
+   "ask": "件数の直し",
+   "mode": "local",
+   "provider": "claude",
+   "llm": [
+    "```json\n{\"tool_calls\": [{\"name\": \"search_local\", \"arguments\": {\"query\": \"多い\"}}]}\n```",
+    "全部で 1,633 件あります（2024 年は 12 件）。"
+   ],
+   "tools": [
+    {
+     "tool": "search_local",
+     "result": {
+      "snapshot_id": "s1",
+      "total_count": 1563,
+      "page": 1,
+      "page_size": 30,
+      "page_count": 53,
+      "elapsed_ms": 5,
+      "items": [
+       {
+        "index": 1,
+        "name": "m00.txt",
+        "path": "{HOME}\\Documents\\m00.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 2,
+        "name": "m01.txt",
+        "path": "{HOME}\\Documents\\m01.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 3,
+        "name": "m02.txt",
+        "path": "{HOME}\\Documents\\m02.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 4,
+        "name": "m03.txt",
+        "path": "{HOME}\\Documents\\m03.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 5,
+        "name": "m04.txt",
+        "path": "{HOME}\\Documents\\m04.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 6,
+        "name": "m05.txt",
+        "path": "{HOME}\\Documents\\m05.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 7,
+        "name": "m06.txt",
+        "path": "{HOME}\\Documents\\m06.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 8,
+        "name": "m07.txt",
+        "path": "{HOME}\\Documents\\m07.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 9,
+        "name": "m08.txt",
+        "path": "{HOME}\\Documents\\m08.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 10,
+        "name": "m09.txt",
+        "path": "{HOME}\\Documents\\m09.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 11,
+        "name": "m10.txt",
+        "path": "{HOME}\\Documents\\m10.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 12,
+        "name": "m11.txt",
+        "path": "{HOME}\\Documents\\m11.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 13,
+        "name": "m12.txt",
+        "path": "{HOME}\\Documents\\m12.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 14,
+        "name": "m13.txt",
+        "path": "{HOME}\\Documents\\m13.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 15,
+        "name": "m14.txt",
+        "path": "{HOME}\\Documents\\m14.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 16,
+        "name": "m15.txt",
+        "path": "{HOME}\\Documents\\m15.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 17,
+        "name": "m16.txt",
+        "path": "{HOME}\\Documents\\m16.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 18,
+        "name": "m17.txt",
+        "path": "{HOME}\\Documents\\m17.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 19,
+        "name": "m18.txt",
+        "path": "{HOME}\\Documents\\m18.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 20,
+        "name": "m19.txt",
+        "path": "{HOME}\\Documents\\m19.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 21,
+        "name": "m20.txt",
+        "path": "{HOME}\\Documents\\m20.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 22,
+        "name": "m21.txt",
+        "path": "{HOME}\\Documents\\m21.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 23,
+        "name": "m22.txt",
+        "path": "{HOME}\\Documents\\m22.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 24,
+        "name": "m23.txt",
+        "path": "{HOME}\\Documents\\m23.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 25,
+        "name": "m24.txt",
+        "path": "{HOME}\\Documents\\m24.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 26,
+        "name": "m25.txt",
+        "path": "{HOME}\\Documents\\m25.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 27,
+        "name": "m26.txt",
+        "path": "{HOME}\\Documents\\m26.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 28,
+        "name": "m27.txt",
+        "path": "{HOME}\\Documents\\m27.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 29,
+        "name": "m28.txt",
+        "path": "{HOME}\\Documents\\m28.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       },
+       {
+        "index": 30,
+        "name": "m29.txt",
+        "path": "{HOME}\\Documents\\m29.txt",
+        "type": "TXT",
+        "is_folder": false,
+        "size_bytes": 2048,
+        "created": "2025-01-02 03:04",
+        "modified": "2025-05-06 07:08"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

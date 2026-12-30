@@ -1,0 +1,9 @@
+{
+ "path": "x",
+ "size_bytes": 3,
+ "bytes_read": 3,
+ "encoding": "x",
+ "lines_shown": 3,
+ "truncated": true,
+ "content": "secret file text"
+}

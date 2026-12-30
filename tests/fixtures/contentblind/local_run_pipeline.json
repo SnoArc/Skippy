@@ -1,0 +1,127 @@
+{
+ "unreadable_folders": 3,
+ "ok": true,
+ "run_id": "x",
+ "preset_name": "x",
+ "unit": "x",
+ "source_files_total": 115,
+ "skipped_private": 0,
+ "skipped_cloud_only": 0,
+ "skipped_excluded_name": 0,
+ "unique_files": 111,
+ "dedup_skipped": 4,
+ "read_errors": 0,
+ "candidates_truncated": false,
+ "total_units": 111,
+ "kept_units": 60,
+ "kept_files": 60,
+ "elapsed_ms": 8519,
+ "funnel": [
+  {
+   "stage": "x",
+   "label": "x",
+   "remaining": 115,
+   "removed": 0
+  },
+  {
+   "stage": "x",
+   "label": "x",
+   "remaining": 115,
+   "removed": 0
+  },
+  {
+   "stage": "x",
+   "label": "x",
+   "remaining": 111,
+   "removed": 4
+  },
+  {
+   "stage": "x",
+   "label": "x",
+   "remaining": 111,
+   "removed": 0
+  },
+  {
+   "stage": "x",
+   "label": "x",
+   "remaining": 60,
+   "removed": 51
+  }
+ ],
+ "buckets": [
+  {
+   "name": "x",
+   "count": 60
+  }
+ ],
+ "items": [
+  {
+   "index": 1,
+   "name": "x",
+   "path": "x",
+   "size_bytes": 191830,
+   "bucket": "x",
+   "status": "x"
+  },
+  {
+   "index": 2,
+   "name": "x",
+   "path": "x",
+   "size_bytes": 334573,
+   "bucket": "x",
+   "status": "x"
+  },
+  {
+   "index": 3,
+   "name": "x",
+   "path": "x",
+   "size_bytes": 160276,
+   "bucket": "x",
+   "status": "x"
+  },
+  {
+   "index": 4,
+   "name": "x",
+   "path": "x",
+   "size_bytes": 36742,
+   "bucket": "x",
+   "status": "x"
+  },
+  {
+   "index": 5,
+   "name": "x",
+   "path": "x",
+   "size_bytes": 235821,
+   "bucket": "x",
+   "status": "x"
+  }
+ ],
+ "sample_dropped": [
+  {
+   "name": "x",
+   "drop_stage": "x",
+   "drop_reason": "x"
+  },
+  {
+   "name": "x",
+   "drop_stage": "x",
+   "drop_reason": "x"
+  },
+  {
+   "name": "x",
+   "drop_stage": "x",
+   "drop_reason": "x"
+  },
+  {
+   "name": "x",
+   "drop_stage": "x",
+   "drop_reason": "x"
+  },
+  {
+   "name": "x",
+   "drop_stage": "x",
+   "drop_reason": "x"
+  }
+ ],
+ "note": "x"
+}
