@@ -2,7 +2,7 @@
 
 **English** | [日本語](README.ja.md)
 
-Skippy is a personal AI assistant for Windows. You chat with it to find and tidy the files on your PC, and to ask questions about your own documents. It works with Claude, Google Gemini, or an AI that runs entirely on your own computer.
+**Skippy is a privacy-first AI chat assistant and file manager for Windows.** You chat with it to find and tidy the files on your PC, and to ask questions about your own documents. By default, the contents of the files it finds are not sent to a cloud AI. It works with Claude, Google Gemini, or an AI that runs entirely on your own computer.
 
 For example, you can type:
 
@@ -11,6 +11,12 @@ For example, you can type:
 - "What does the contract I attached say about cancelling?"
 
 **Nothing on your PC changes until you press Execute.** Skippy shows a plan first, with every file it would move, copy or rename. You can undo moves, copies and renames afterwards, and deleted files go to the Recycle Bin.
+
+## Privacy
+- **By default, the contents of files Skippy finds are not sent to a cloud AI.** It gets only details such as names, folders, dates and sizes. The 🔒 mark beside the message box shows and changes this.
+- **Some features do send text to the AI you chose:** attachments, project files, knowledge base questions and name suggestions.
+- **Private folders:** files in the folders you mark as private are never sent to the AI, and AI plans never move or rename them.
+- **Local AI:** with llama.cpp, your chats are processed on your own PC.
 
 ## What it can do
 
@@ -50,12 +56,6 @@ Type `/` in the message box to see them all. `/help` lets you make your own.
 | `/ask` | Asks your knowledge base |
 | `/remember`, `/memory` | Remembers something, or shows what is remembered |
 | `/project`, `/new`, `/model` | Starts a chat in a project, starts a new chat, or switches the AI |
-
-## Privacy
-- **By default, the contents of files Skippy finds are not sent to a cloud AI.** It gets only details such as names, folders, dates and sizes. The 🔒 mark beside the message box shows and changes this.
-- **Some features do send text to the AI you chose:** attachments, project files, knowledge base questions and name suggestions.
-- **Private folders:** files in the folders you mark as private are never sent to the AI, and AI plans never move or rename them.
-- **Local AI:** with llama.cpp, your chats are processed on your own PC.
 
 ## Getting started
 There is no ready-made download yet, so you build Skippy yourself.
